@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{proposalTitle}} &mdash; SitesByMac.dev</title>
+  <link rel="stylesheet" href="../css/sbm-document.css" />
+</head>
+<body>
+
+<!-- ── Print FAB (hidden when printing) ──────────────── -->
+<button class="sbm-print-fab" onclick="window.print()">&#x1F4BE; Save as PDF</button>
+
+<div class="sbm-page">
+
+  <!-- ── SITESBYMAC LETTERHEAD ──────────────────────── -->
+  <header class="sbm-letterhead">
+    <div class="sbm-letterhead-brand">
+      <img src="../assets/axlotl.png" alt="McAxl" class="sbm-letterhead-logo" />
+      <div>
+        <div class="sbm-wordmark">SitesByMac<span class="tld">.dev</span></div>
+        <div class="sbm-letterhead-tagline">Web Development &amp; Technical Solutions</div>
+      </div>
+    </div>
+    <div class="sbm-letterhead-contact">
+      <div><a href="mailto:mac@sitesbymac.dev">mac@sitesbymac.dev</a></div>
+      <div>sitesbymac.dev</div>
+      <div>Dayton, OH</div>
+    </div>
+  </header>
+
+  <!-- ── PROPOSAL TITLE BLOCK ───────────────────────── -->
+  <div class="sbm-proposal-title">{{proposalTitle}}</div>
+  <div class="sbm-proposal-subtitle">
+    Prepared for <strong>{{clientName}}</strong> &nbsp;&middot;&nbsp; {{date}}
+  </div>
+
+  <!-- ── HIGHLIGHT BOX (Optional executive summary) ── -->
+  <div class="sbm-highlight-box">{{execSummary}}</div>
+
+  <!-- ── PROPOSAL SECTIONS ─────────────────────────── -->
+  {{#each sections}}
+  <div class="sbm-section-heading">{{heading}}</div>
+  <p class="sbm-summary">{{body}}</p>
+  {{/each}}
+
+  <!-- ── DELIVERABLES ───────────────────────────────── -->
+  <div class="sbm-section-heading">Deliverables</div>
+  <ul class="sbm-deliverable-list">
+    {{#each deliverables}}
+    <li class="sbm-deliverable-item">{{text}}</li>
+    {{/each}}
+  </ul>
+
+  <!-- ── INVESTMENT / PRICING TABLE ────────────────── -->
+  <div class="sbm-section-heading">Investment</div>
+  <table class="sbm-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Description</th>
+        <th class="right">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each lineItems}}
+      <tr>
+        <td>{{item}}</td>
+        <td>{{description}}</td>
+        <td class="right">{{amount}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <!-- ── TERMS / CLOSING NOTE ──────────────────────── -->
+  <div class="sbm-highlight-box" style="margin-top: 16px;">{{termsNote}}</div>
+
+  <!-- ── SIGNATURE BLOCK ───────────────────────────── -->
+  <div class="sbm-letter-closing" style="margin-top: 24px;">
+    <p>{{closing}},</p>
+    <div class="sbm-signature-name">{{senderName}}</div>
+    <div class="sbm-signature-title">{{senderTitle}}</div>
+    <div class="sbm-signature-title">{{senderEmail}}</div>
+  </div>
+
+  <!-- ── FOOTER ──────────────────────────────────────── -->
+  <footer class="sbm-footer">
+    <span>SitesByMac.dev &nbsp;&middot;&nbsp; Proposal for {{clientName}}</span>
+    <span>{{senderEmail}} &nbsp;&middot;&nbsp; sitesbymac.dev</span>
+  </footer>
+
+</div><!-- END PAGE -->
+
+</body>
+</html>

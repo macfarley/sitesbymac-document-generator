@@ -1,0 +1,647 @@
+/* ====================================================
+   SitesByMac Document Generator — Core CSS
+   https://sitesbymac.dev
+
+   One CSS file. Link it in any HTML template, open
+   in a browser, click "Save as PDF." No build tools,
+   no headless Chrome, no servers.
+
+   TABLE OF CONTENTS
+   -----------------
+   1.  Custom Properties (Design Tokens)
+   2.  Reset & Base
+   3.  Page Wrapper
+   4.  Print / @page Setup
+   5.  Print FAB Button
+   6.  SitesByMac Letterhead
+   7.  Document Header (Colored Banner Variant)
+   8.  Two-Column Body Layout
+   9.  Section Labels
+   10. Skill / Tag Chips
+   11. Summary / Intro Text
+   12. Experience / Job Items
+   13. Award Badge
+   14. Education Items
+   15. Business Letter Styles
+   16. Proposal / Report Styles
+   17. Page Footer
+==================================================== */
+
+
+/* ── 1. CUSTOM PROPERTIES (DESIGN TOKENS) ────────────── */
+:root {
+  /* Brand — override these to re-theme any template */
+  --sbm-brand:         #1e3a5f;
+  --sbm-brand-dark:    #122540;
+  --sbm-brand-light:   #f0f4f8;
+  --sbm-brand-border:  #a8bcd4;
+
+  /* Text */
+  --sbm-text:          #1a1a1a;
+  --sbm-text-muted:    #666;
+
+  /* Surface */
+  --sbm-bg:            #ffffff;
+  --sbm-rule:          #dde4ec;
+
+  /* Functional aliases — the templates use these names.
+     Override the aliases below to re-theme without
+     touching the brand tokens above.                   */
+  --accent:            var(--sbm-brand);
+  --accent-dark:       var(--sbm-brand-dark);
+  --accent-light:      var(--sbm-brand-light);
+  --border:            var(--sbm-brand-border);
+  --muted:             var(--sbm-text-muted);
+  --dark:              var(--sbm-text);
+}
+
+
+/* ── 2. RESET & BASE ─────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.45;
+  color: var(--sbm-text);
+  background: var(--sbm-bg);
+}
+
+
+/* ── 3. PAGE WRAPPER ─────────────────────────────────── */
+/*
+  .sbm-page is the root container for every template.
+  It mirrors a US Letter sheet on screen so you can
+  visually proof the layout before printing.
+*/
+.sbm-page {
+  width: 100%;
+  max-width: 8.5in;
+  margin: 0 auto;
+  padding: 0.5in;
+  min-height: 11in;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+
+/* ── 4. PRINT / @PAGE SETUP ──────────────────────────── */
+/*
+  KEY INSIGHT: @page margin: 0 hands full bleed control
+  to CSS. We set .sbm-page padding to 0.42in on print,
+  giving us ~0.42in margins on all four sides. This
+  keeps the footer flush to the bottom of the page.
+*/
+@page {
+  size: letter;
+  margin: 0;
+}
+
+@media print {
+  /* Hide interactive UI */
+  .sbm-print-fab { display: none !important; }
+
+  /* KEY INSIGHT: Reduce font sizes ~20-25% for print.
+     10pt body looks good on screen but maps to ~13.3px
+     which crowds a letter sheet. 7.8pt prints cleanly. */
+  body { font-size: 7.8pt; line-height: 1.28; }
+
+  /* KEY INSIGHT: min-height: 0 removes the 11in guard
+     so multi-page documents flow naturally.            */
+  .sbm-page {
+    padding: 0.42in !important;
+    min-height: 0 !important;
+  }
+
+  /* Letterhead */
+  .sbm-letterhead {
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .sbm-wordmark  { font-size: 13pt; }
+  .sbm-letterhead-contact,
+  .sbm-letterhead-tagline { font-size: 6.5pt; }
+
+  /* Colored banner header (resume variant) */
+  .sbm-doc-header         { padding: 9px 14px 7px; margin-bottom: 9px; border-radius: 4px; }
+  .sbm-doc-header h1      { font-size: 15pt; }
+  .sbm-tagline            { font-size: 7pt; margin-bottom: 4px; }
+  .sbm-contact-row        { font-size: 6.5pt; gap: 3px 14px; }
+
+  /* Two-col body */
+  .sbm-body               { gap: 12px; }
+  .sbm-sidebar            { padding-right: 10px; }
+
+  /* Section chrome */
+  .sbm-section-label      { font-size: 5.5pt; margin-bottom: 3px; padding-bottom: 2px; margin-top: 7px; }
+  .sbm-section-heading    { font-size: 9pt; margin-top: 10px; margin-bottom: 6px; }
+
+  /* Tags */
+  .sbm-tag                { font-size: 6.5pt; padding: 1px 4px; }
+
+  /* Summary */
+  .sbm-summary            { font-size: 7.5pt; line-height: 1.4; }
+
+  /* Jobs */
+  .sbm-job                { margin-bottom: 6px; }
+  .sbm-job-title          { font-size: 7.8pt; }
+  .sbm-job-org            { font-size: 7.5pt; }
+  .sbm-job-meta           { font-size: 6.5pt; }
+  .sbm-job-bullet         { font-size: 7pt; line-height: 1.35; }
+
+  /* Education */
+  .sbm-edu-item           { margin-bottom: 3px; }
+  .sbm-edu-degree         { font-size: 7.5pt; }
+  .sbm-edu-detail         { font-size: 6.5pt; }
+
+  /* Badge */
+  .sbm-badge              { font-size: 5.5pt; padding: 1px 5px; }
+
+  /* Letter */
+  .sbm-letter-body        { font-size: 7.8pt; }
+  .sbm-letter-body p      { margin-bottom: 6px; }
+  .sbm-letter-meta        { font-size: 7.5pt; margin-bottom: 12px; }
+  .sbm-letter-subject     { font-size: 7.8pt; margin: 10px 0 10px; }
+  .sbm-letter-closing     { margin-top: 14px; }
+  .sbm-signature-name     { margin-top: 22px; }
+
+  /* Proposal */
+  .sbm-proposal-title     { font-size: 13pt; }
+  .sbm-proposal-subtitle  { font-size: 7.5pt; }
+  .sbm-highlight-box      { font-size: 7.5pt; padding: 7px 10px; }
+  .sbm-deliverable-item   { font-size: 7pt; padding: 3px 0 3px 14px; }
+
+  /* Footer */
+  .sbm-footer             { font-size: 6pt; padding-top: 5px; }
+}
+
+
+/* ── 5. PRINT FAB BUTTON ─────────────────────────────── */
+/*
+  Floating action button visible on screen only.
+  Calls window.print() — browser's Save as PDF dialog.
+*/
+.sbm-print-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-size: 11pt;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  letter-spacing: 0.02em;
+  transition: background 0.15s;
+}
+.sbm-print-fab:hover { background: var(--accent-dark); }
+
+
+/* ── 6. SITESBYMAC LETTERHEAD ────────────────────────── */
+.sbm-letterhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+/* Logo + wordmark grouped side-by-side */
+.sbm-letterhead-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sbm-letterhead-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media print {
+  .sbm-letterhead-logo { width: 38px; height: 38px; }
+}
+
+.sbm-wordmark {
+  font-size: 18pt;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.sbm-wordmark .tld {
+  color: var(--sbm-text-muted);
+  font-weight: 400;
+}
+
+.sbm-letterhead-tagline {
+  font-size: 8pt;
+  color: var(--sbm-text-muted);
+  margin-top: 4px;
+}
+
+.sbm-letterhead-contact {
+  text-align: right;
+  font-size: 8pt;
+  color: var(--sbm-text-muted);
+  line-height: 1.7;
+}
+.sbm-letterhead-contact a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+
+/* ── 7. DOCUMENT HEADER — COLORED BANNER VARIANT ────── */
+/*
+  Use this as the document top instead of .sbm-letterhead
+  when you want a full-bleed colored banner (e.g., resume).
+*/
+.sbm-doc-header {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  padding: 14px 18px 10px;
+  margin-bottom: 14px;
+}
+.sbm-doc-header h1 {
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+.sbm-tagline {
+  font-size: 9pt;
+  color: rgba(255,255,255,0.80);
+  margin-bottom: 7px;
+}
+.sbm-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 18px;
+  font-size: 8pt;
+  color: rgba(255,255,255,0.90);
+}
+.sbm-contact-row span { white-space: nowrap; }
+
+
+/* ── 8. TWO-COLUMN BODY LAYOUT ───────────────────────── */
+.sbm-body {
+  display: flex;
+  gap: 18px;
+  flex: 1;
+}
+
+.sbm-sidebar {
+  width: 28%;
+  flex-shrink: 0;
+  padding-right: 14px;
+  border-right: 2px solid var(--border);
+}
+
+.sbm-main {
+  flex: 1;
+  min-width: 0;
+}
+
+
+/* ── 9. SECTION LABELS ───────────────────────────────── */
+/* Small ALL-CAPS label with rule — for sidebar/dense layouts */
+.sbm-section-label {
+  font-size: 6.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  border-bottom: 1.5px solid var(--border);
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+  margin-top: 10px;
+}
+.sbm-section-label:first-child,
+.sbm-section-label.first { margin-top: 0; }
+
+/* Larger heading with rule — for proposals/reports/letters */
+.sbm-section-heading {
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  margin-top: 18px;
+}
+.sbm-section-heading:first-child { margin-top: 0; }
+
+
+/* ── 10. SKILL / TAG CHIPS ───────────────────────────── */
+.sbm-tag-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 4px;
+  margin-bottom: 2px;
+}
+.sbm-tag {
+  font-size: 7.8pt;
+  background: var(--accent-light);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1px 6px;
+  color: #333;
+  line-height: 1.6;
+}
+
+
+/* ── 11. SUMMARY / INTRO TEXT ────────────────────────── */
+.sbm-summary {
+  font-size: 8.5pt;
+  color: #333;
+  line-height: 1.55;
+}
+
+
+/* ── 12. EXPERIENCE / JOB ITEMS ──────────────────────── */
+.sbm-job { margin-bottom: 10px; }
+
+.sbm-job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.sbm-job-title-line { min-width: 0; }
+
+.sbm-job-title {
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--dark);
+}
+.sbm-job-org {
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: var(--accent);
+}
+.sbm-job-meta {
+  font-size: 7.5pt;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sbm-job-bullets {
+  list-style: none;
+  padding: 0;
+}
+.sbm-job-bullet {
+  font-size: 8pt;
+  color: #333;
+  padding-left: 13px;
+  position: relative;
+  line-height: 1.5;
+}
+.sbm-job-bullet::before {
+  content: "\25B8";   /* ▸ */
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 7pt;
+  top: 1px;
+}
+
+
+/* ── 13. AWARD BADGE ─────────────────────────────────── */
+.sbm-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 6pt;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+
+/* ── 14. EDUCATION ITEMS ─────────────────────────────── */
+.sbm-edu-item { margin-bottom: 5px; }
+.sbm-edu-degree {
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: var(--dark);
+}
+.sbm-edu-detail {
+  font-size: 7.5pt;
+  color: var(--muted);
+}
+
+
+/* ── 15. BUSINESS LETTER STYLES ──────────────────────── */
+.sbm-letter-meta {
+  font-size: 9pt;
+  color: var(--dark);
+  margin-bottom: 18px;
+}
+.sbm-date {
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+.sbm-letter-recipient {
+  line-height: 1.6;
+}
+.sbm-letter-subject {
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 14px 0 14px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.sbm-letter-body {
+  font-size: 10pt;
+  line-height: 1.65;
+  color: var(--dark);
+}
+.sbm-letter-body p {
+  margin-bottom: 12px;
+}
+.sbm-letter-closing {
+  margin-top: 20px;
+  font-size: 10pt;
+}
+.sbm-signature-name {
+  font-weight: 700;
+  margin-top: 32px;
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+  display: inline-block;
+}
+.sbm-signature-title {
+  font-size: 8.5pt;
+  color: var(--muted);
+}
+
+
+/* ── 16. PROPOSAL / REPORT STYLES ────────────────────── */
+.sbm-proposal-title {
+  font-size: 16pt;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.sbm-proposal-subtitle {
+  font-size: 10pt;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+/* Callout / highlight box */
+.sbm-highlight-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 9pt;
+  line-height: 1.55;
+}
+
+/* Deliverables checklist */
+.sbm-deliverable-list {
+  list-style: none;
+  padding: 0;
+}
+.sbm-deliverable-item {
+  font-size: 9pt;
+  padding: 5px 0 5px 18px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.5;
+}
+.sbm-deliverable-item:last-child { border-bottom: none; }
+.sbm-deliverable-item::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Pricing / spec table */
+.sbm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+  margin: 10px 0;
+}
+.sbm-table th {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  padding: 5px 8px;
+  text-align: left;
+}
+.sbm-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--dark);
+}
+.sbm-table tr:last-child td { border-bottom: none; }
+.sbm-table td.right,
+.sbm-table th.right { text-align: right; }
+
+
+/* ── 17. PAGE FOOTER ─────────────────────────────────── */
+.sbm-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--sbm-rule);
+  font-size: 7pt;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+
+/* ── 18. FILLABLE / PRINT-FORM FIELDS ────────────────── */
+/*
+  KEY DESIGN DECISION: Two modes for "fill in the blanks":
+    a) Screen — editable <span contenteditable> styled like
+       a form field with a bottom border underline.
+    b) Print  — the same element collapses to just its
+       underline so the field stays blank for handwriting.
+  No JavaScript, no forms, no server needed.
+*/
+
+/* Inline fillable field (short — name, date, amount) */
+.sbm-field {
+  display: inline-block;
+  min-width: 160px;
+  border-bottom: 1.5px solid var(--dark);
+  padding: 0 4px 1px;
+  color: var(--dark);
+  font-style: italic;
+  /* Placeholder hint shown in the HTML as element text */
+}
+
+/* Long-form fillable field (full-width line for address etc.) */
+.sbm-field-wide {
+  display: inline-block;
+  width: 100%;
+  border-bottom: 1.5px solid var(--dark);
+  padding: 0 4px 1px;
+  color: var(--dark);
+  font-style: italic;
+}
+
+/* Signature line: wide underline + label below */
+.sbm-sig-block {
+  margin-top: 32px;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.sbm-sig-line {
+  flex: 2;
+  min-width: 180px;
+}
+.sbm-sig-line-short {
+  flex: 1;
+  min-width: 120px;
+}
+.sbm-sig-underline {
+  border-bottom: 1.5px solid var(--dark);
+  min-height: 28px;
+  margin-bottom: 4px;
+}
+.sbm-sig-label {
+  font-size: 7.5pt;
+  color: var(--muted);
+}
+
+@media print {
+  /* On print, italic placeholder text is invisible — field stays blank */
+  .sbm-field,
+  .sbm-field-wide {
+    color: transparent !important;
+    /* The underline still shows for handwriting */
+  }
+  .sbm-sig-block { margin-top: 20px; }
+}

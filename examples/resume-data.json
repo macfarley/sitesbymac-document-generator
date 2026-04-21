@@ -1,0 +1,67 @@
+{
+  "name": "Travis \"Mac\" McCoy",
+  "title": "Full-Stack Web Developer",
+  "clearance": "US Citizen — Clearance Eligible",
+  "location": "Dayton, OH",
+  "phone": "937-467-9312",
+  "email": "mac@sitesbymac.dev",
+  "linkedin": "linkedin.com/in/mac-mccoy",
+  "summary": "Full-stack developer and technical solutions founder with experience building production web applications, automating workflows, and delivering documented, maintainable code. Skilled in TypeScript, React/Next.js, Python, and PostgreSQL. Known for clear communication, rapid delivery, and bridging the gap between technical implementation and real-world business needs.",
+  "skillGroups": [
+    {
+      "label": "Frontend",
+      "firstClass": "first",
+      "skills": [
+        {"name": "React / Next.js"},
+        {"name": "TypeScript"},
+        {"name": "Tailwind CSS"},
+        {"name": "HTML / CSS"}
+      ]
+    },
+    {
+      "label": "Backend & Data",
+      "firstClass": "",
+      "skills": [
+        {"name": "Node.js"},
+        {"name": "Python"},
+        {"name": "PostgreSQL"},
+        {"name": "REST APIs"},
+        {"name": "Supabase"}
+      ]
+    },
+    {
+      "label": "Tooling",
+      "firstClass": "",
+      "skills": [
+        {"name": "Git / GitHub"},
+        {"name": "Linux CLI"},
+        {"name": "Jest"},
+        {"name": "Vercel"},
+        {"name": "Jira"}
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Founder & Web Developer",
+      "org": "SitesByMac.dev",
+      "dates": "June 2025 – Present",
+      "bullets": [
+        {"text": "Designed and delivered bespoke websites for small business clients, from discovery to deployment.", "badgeHtml": ""},
+        {"text": "Built and maintain a Next.js 15 portfolio with SSG, dynamic routing, OpenGraph metadata, and a Supabase visitor counter.", "badgeHtml": ""},
+        {"text": "Automated resume and proposal generation pipelines using Node.js scripts and JSON-driven HTML templates.", "badgeHtml": ""},
+        {"text": "Maintained documentation, SOPs, and client-facing proposals supporting reliable, repeatable delivery.", "badgeHtml": ""}
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Software Engineering Certificate — General Assembly (2025)",
+      "detail": "Project-based training in a distributed team environment."
+    },
+    {
+      "degree": "Dual Enrollment — Wright State University (72 credits, 2007–2009)",
+      "detail": "Dean's List (6 quarters) · 3.75 GPA"
+    }
+  ]
+}

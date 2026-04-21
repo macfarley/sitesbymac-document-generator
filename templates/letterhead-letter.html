@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{subject}} &mdash; SitesByMac.dev</title>
+  <link rel="stylesheet" href="../css/sbm-document.css" />
+</head>
+<body>
+
+<!-- ── Print FAB (hidden when printing) ──────────────── -->
+<button class="sbm-print-fab" onclick="window.print()">&#x1F4BE; Save as PDF</button>
+
+<div class="sbm-page">
+
+  <!-- ── SITESBYMAC LETTERHEAD ──────────────────────── -->
+  <header class="sbm-letterhead">
+    <div class="sbm-letterhead-brand">
+      <img src="../assets/axlotl.png" alt="McAxl" class="sbm-letterhead-logo" />
+      <div>
+        <div class="sbm-wordmark">SitesByMac<span class="tld">.dev</span></div>
+        <div class="sbm-letterhead-tagline">Web Development &amp; Technical Solutions</div>
+      </div>
+    </div>
+    <div class="sbm-letterhead-contact">
+      <div><a href="mailto:mac@sitesbymac.dev">mac@sitesbymac.dev</a></div>
+      <div>sitesbymac.dev</div>
+      <div>Dayton, OH</div>
+    </div>
+  </header>
+
+  <!-- ── LETTER META: Date + Recipient ─────────────── -->
+  <div class="sbm-letter-meta">
+    <div class="sbm-date">{{date}}</div>
+    <div class="sbm-letter-recipient">
+      <strong>{{recipientName}}</strong><br>
+      {{recipientTitle}}<br>
+      {{recipientOrg}}<br>
+      {{recipientAddress}}
+    </div>
+  </div>
+
+  <!-- ── SUBJECT LINE ───────────────────────────────── -->
+  <div class="sbm-letter-subject">Re: {{subject}}</div>
+
+  <!-- ── LETTER BODY ───────────────────────────────── -->
+  <div class="sbm-letter-body">
+
+    <p>{{salutation}},</p>
+
+    {{#each paragraphs}}
+    <p>{{text}}</p>
+    {{/each}}
+
+    <!-- Closing + Signature -->
+    <div class="sbm-letter-closing">
+      <p>{{closing}},</p>
+      <div class="sbm-signature-name">{{senderName}}</div>
+      <div class="sbm-signature-title">{{senderTitle}}</div>
+      <div class="sbm-signature-title">{{senderEmail}}</div>
+    </div>
+
+  </div><!-- END LETTER BODY -->
+
+  <!-- ── FOOTER ──────────────────────────────────────── -->
+  <footer class="sbm-footer">
+    <span>SitesByMac.dev &nbsp;&middot;&nbsp; {{senderName}}</span>
+    <span>{{senderEmail}} &nbsp;&middot;&nbsp; sitesbymac.dev</span>
+  </footer>
+
+</div><!-- END PAGE -->
+
+</body>
+</html>

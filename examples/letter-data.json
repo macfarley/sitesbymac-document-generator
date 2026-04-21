@@ -1,0 +1,18 @@
+{
+  "subject": "Web Development Proposal — Your Project",
+  "date": "April 21, 2026",
+  "recipientName": "Alex Client",
+  "recipientTitle": "Owner",
+  "recipientOrg": "Example Business LLC",
+  "recipientAddress": "123 Main St, Anytown, OH 45000",
+  "salutation": "Dear Alex",
+  "paragraphs": [
+    {"text": "Thank you for the opportunity to discuss your project. I'm glad to submit this proposal for a custom website built to your specifications."},
+    {"text": "Based on our conversation, I understand you need a professional, modern web presence that reflects your brand and converts visitors into customers. Everything I build is bespoke — no page builders, no templates that a hundred other businesses are using."},
+    {"text": "Please review the scope, deliverables, and investment below. I'm happy to answer any questions before we proceed."}
+  ],
+  "closing": "With appreciation",
+  "senderName": "Travis \"Mac\" McCoy",
+  "senderTitle": "Founder, SitesByMac.dev",
+  "senderEmail": "mac@sitesbymac.dev"
+}

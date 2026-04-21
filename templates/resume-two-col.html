@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{name}} &mdash; Resume</title>
+  <link rel="stylesheet" href="../css/sbm-document.css" />
+</head>
+<body>
+
+<!-- ── Print FAB (hidden when printing) ──────────────── -->
+<button class="sbm-print-fab" onclick="window.print()">&#x1F4BE; Save as PDF</button>
+
+<div class="sbm-page">
+
+  <!-- ── HEADER: Colored banner with name + contact ──── -->
+  <header class="sbm-doc-header">
+    <h1>{{name}}</h1>
+    <div class="sbm-tagline">{{title}} &nbsp;&middot;&nbsp; {{clearance}}</div>
+    <div class="sbm-contact-row">
+      <span>{{location}}</span>
+      <span>{{phone}}</span>
+      <span>{{email}}</span>
+      <span>{{linkedin}}</span>
+    </div>
+  </header>
+
+  <!-- ── TWO-COLUMN BODY ──────────────────────────────── -->
+  <div class="sbm-body">
+
+    <!-- ─── SIDEBAR: Skills grouped by category ──────── -->
+    <aside class="sbm-sidebar">
+
+      {{#each skillGroups}}
+      <p class="sbm-section-label {{firstClass}}">{{label}}</p>
+      <ul class="sbm-tag-list">
+        {{#each skills}}
+        <li class="sbm-tag">{{name}}</li>
+        {{/each}}
+      </ul>
+      {{/each}}
+
+    </aside>
+
+    <!-- ─── MAIN COLUMN ──────────────────────────────── -->
+    <main class="sbm-main">
+
+      <!-- Summary -->
+      <p class="sbm-section-label first">Summary</p>
+      <p class="sbm-summary">{{summary}}</p>
+
+      <!-- Experience -->
+      <p class="sbm-section-label">Relevant Experience</p>
+
+      {{#each jobs}}
+      <div class="sbm-job">
+        <div class="sbm-job-header">
+          <div class="sbm-job-title-line">
+            <span class="sbm-job-title">{{title}}</span>
+            &nbsp;&middot;&nbsp;
+            <span class="sbm-job-org">{{org}}</span>
+          </div>
+          <span class="sbm-job-meta">{{dates}}</span>
+        </div>
+        <ul class="sbm-job-bullets">
+          {{#each bullets}}
+          <li class="sbm-job-bullet">{{text}}{{badgeHtml}}</li>
+          {{/each}}
+        </ul>
+      </div>
+      {{/each}}
+
+      <!-- Education, Training & Volunteerism -->
+      <p class="sbm-section-label">Education, Training &amp; Volunteerism</p>
+
+      {{#each education}}
+      <div class="sbm-edu-item">
+        <div class="sbm-edu-degree">{{degree}}</div>
+        <div class="sbm-edu-detail">{{detail}}</div>
+      </div>
+      {{/each}}
+
+    </main>
+
+  </div><!-- END TWO-COLUMN BODY -->
+
+  <!-- ── FOOTER ──────────────────────────────────────── -->
+  <footer class="sbm-footer">
+    <span>{{name}} &nbsp;&middot;&nbsp; {{title}}</span>
+    <span>{{email}} &nbsp;&middot;&nbsp; {{phone}}</span>
+  </footer>
+
+</div><!-- END PAGE -->
+
+</body>
+</html>

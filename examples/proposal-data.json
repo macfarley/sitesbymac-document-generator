@@ -1,0 +1,41 @@
+{
+  "proposalTitle": "Custom Website Proposal",
+  "clientName": "Example Business LLC",
+  "date": "April 21, 2026",
+  "execSummary": "SitesByMac.dev will design and deliver a bespoke, production-ready website tailored to your brand and business goals. Every project is built from scratch — clean code, no page builders, no subscription platforms.",
+  "sections": [
+    {
+      "heading": "The Problem",
+      "body": "Your current online presence doesn't reflect the quality of your business. Visitors leave before making contact, and the site isn't converting. A professional, fast, and clearly branded site changes that."
+    },
+    {
+      "heading": "The Solution",
+      "body": "A custom-built website using modern web technologies. Fast, mobile-first, SEO-friendly, and fully owned by you. No recurring platform fees, no locked-in templates — just a site built to work for your business."
+    },
+    {
+      "heading": "Timeline",
+      "body": "Estimated delivery in 3–4 weeks from signed agreement and deposit. Milestone check-ins at design approval and development complete. Final delivery follows client review and approval."
+    }
+  ],
+  "deliverables": [
+    {"text": "Custom designed and developed website (pages per agreed scope)"},
+    {"text": "Mobile-responsive layout tested across major browsers"},
+    {"text": "SEO metadata, OpenGraph tags, and sitemap"},
+    {"text": "Contact form with email notification"},
+    {"text": "Deployment to your hosting provider or Vercel"},
+    {"text": "Domain configuration and DNS setup (if needed)"},
+    {"text": "30-day post-launch bug fix warranty"},
+    {"text": "Source code handoff and brief orientation walkthrough"}
+  ],
+  "lineItems": [
+    {"item": "Discovery & Design", "description": "Kickoff, wireframes, and design approval", "amount": "$500"},
+    {"item": "Development", "description": "Full build, testing, and revisions", "amount": "$1,500"},
+    {"item": "Deployment & Launch", "description": "Hosting setup, DNS, and go-live", "amount": "$250"},
+    {"item": "Total", "description": "50% deposit due at signing", "amount": "$2,250"}
+  ],
+  "termsNote": "Pricing reflects the agreed project scope. Changes to scope after signing may be quoted separately. Deposit is non-refundable. Balance due upon final delivery.",
+  "closing": "Looking forward to building something great together",
+  "senderName": "Travis \"Mac\" McCoy",
+  "senderTitle": "Founder, SitesByMac.dev",
+  "senderEmail": "mac@sitesbymac.dev"
+}

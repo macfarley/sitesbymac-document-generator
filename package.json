@@ -1,0 +1,17 @@
+{
+  "name": "sitesbymac-document-generator",
+  "version": "1.0.0",
+  "description": "Zero-dependency HTML-to-PDF document toolkit with SitesByMac.dev letterhead. Browser-native: open, fill, print to PDF.",
+  "main": "scripts/generate.js",
+  "scripts": {
+    "example:resume": "node scripts/generate.js templates/resume-two-col.html examples/resume-data.json output/resume.html",
+    "example:letter": "node scripts/generate.js templates/letterhead-letter.html examples/letter-data.json output/letter.html",
+    "example:proposal": "node scripts/generate.js templates/proposal.html examples/proposal-data.json output/proposal.html --inline-css"
+  },
+  "keywords": ["pdf", "resume", "proposal", "contract", "letterhead", "html-to-pdf", "sitesbymac"],
+  "author": "Travis \"Mac\" McCoy <mac@sitesbymac.dev> (https://sitesbymac.dev)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  }
+}
