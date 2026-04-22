@@ -9,13 +9,14 @@
  *   node scripts/generate.js <template> <data-json> [output-html]
  *
  * Options:
- *   --inline-css    Replace <link> stylesheet tags with inlined <style>
- *                   blocks for a fully self-contained HTML file.
+ *   --no-inline-css  Keep <link> stylesheet tags instead of inlining.
+ *                   By default CSS is always inlined so the output file
+ *                   is fully self-contained and works opened from any location.
  *
  * Examples:
- *   node scripts/generate.js templates/resume-two-col.html examples/resume-data.json
+ *   node scripts/generate.js templates/resume-ats-1page.html examples/resume-ats-analytics-data.json output/resume-ats-analytics.html
  *   node scripts/generate.js templates/letterhead-letter.html examples/letter-data.json output/letter.html
- *   node scripts/generate.js templates/proposal.html examples/proposal-data.json output/proposal.html --inline-css
+ *   node scripts/generate.js templates/proposal.html examples/proposal-data.json output/proposal.html --no-inline-css
  *
  * Template syntax:
  *   {{KEY}}              — scalar value from data JSON
@@ -35,12 +36,14 @@ const path = require('path');
 // ── CLI argument parsing ────────────────────────────────
 const args       = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const flags      = process.argv.slice(2).filter(a => a.startsWith('--'));
-const inlineCss  = flags.includes('--inline-css');
+// Inline CSS by default — output must be self-contained to open from any location.
+// Pass --no-inline-css to keep <link> tags (useful during template development).
+const inlineCss  = !flags.includes('--no-inline-css');
 
 const [templateArg, dataArg, outputArg] = args;
 
 if (!templateArg || !dataArg) {
-  console.error('Usage: node scripts/generate.js <template> <data-json> [output-html] [--inline-css]');
+  console.error('Usage: node scripts/generate.js <template> <data-json> [output-html] [--no-inline-css]');
   process.exit(1);
 }
 
@@ -64,23 +67,6 @@ const data   = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 // ── Template engine ─────────────────────────────────────
 
 /**
- * Render a block of template text against a data object.
- * Handles nested {{#each}} one level deep.
- */
-function renderBlock(block, ctx) {
-  // Handle nested {{#each KEY}}...{{/each}}
-  block = block.replace(
-    /\{\{#each (\w+)\}\}([\s\S]*?)\{\{\/each\}\}/g,
-    (_, key, inner) => {
-      const arr = ctx[key];
-      if (!Array.isArray(arr)) return '';
-      return arr.map(item => renderScalars(inner, item)).join('\n');
-    }
-  );
-  return renderScalars(block, ctx);
-}
-
-/**
  * Replace all {{KEY}} tokens with ctx[KEY].
  * Missing keys render as empty string (never throws).
  */
@@ -92,19 +78,97 @@ function renderScalars(text, ctx) {
 }
 
 /**
- * Full render: handle top-level {{#each}} loops, then scalars.
+ * Process {{#each KEY}}...{{/each}} blocks in a template string.
+ * Correctly handles nested {{#each}} by counting depth (not lazy regex).
+ * Calls itemRenderer(innerBlock, item) for each item in data[key].
  */
-function render(tmpl, ctx) {
-  // Top-level {{#each KEY}}...{{/each}}
-  tmpl = tmpl.replace(
-    /\{\{#each (\w+)\}\}([\s\S]*?)\{\{\/each\}\}/g,
-    (_, key, block) => {
-      const arr = ctx[key];
-      if (!Array.isArray(arr)) return '';
-      return arr.map(item => renderBlock(block, item)).join('\n');
+function processEach(tmpl, data, itemRenderer) {
+  let result = '';
+  let pos = 0;
+
+  while (pos < tmpl.length) {
+    // Find the next {{#each KEY}}
+    const openRe = /\{\{#each (\w+)\}\}/g;
+    openRe.lastIndex = pos;
+    const openMatch = openRe.exec(tmpl);
+    if (!openMatch) {
+      result += tmpl.slice(pos);
+      break;
+    }
+
+    // Append text before this block
+    result += tmpl.slice(pos, openMatch.index);
+
+    const blockStart = openMatch.index + openMatch[0].length;
+    const key = openMatch[1];
+
+    // Walk forward to find the BALANCED {{/each}}
+    let depth = 1;
+    let i = blockStart;
+    let closeIndex = -1;
+    while (i < tmpl.length) {
+      const nextOpen  = tmpl.indexOf('{{#each ', i);
+      const nextClose = tmpl.indexOf('{{/each}}', i);
+      if (nextClose === -1) break; // unbalanced template
+      if (nextOpen !== -1 && nextOpen < nextClose) {
+        depth++;
+        i = nextOpen + 8; // step past '{{#each '
+      } else {
+        depth--;
+        if (depth === 0) { closeIndex = nextClose; break; }
+        i = nextClose + 9; // step past '{{/each}}'
+      }
+    }
+
+    if (closeIndex === -1) {
+      // Unbalanced — emit the opening tag as literal and keep scanning
+      result += openMatch[0];
+      pos = blockStart;
+      continue;
+    }
+
+    const innerBlock = tmpl.slice(blockStart, closeIndex);
+    const arr = data[key];
+    if (Array.isArray(arr)) {
+      result += arr.map(item => itemRenderer(innerBlock, item)).join('\n');
+    }
+    pos = closeIndex + 9; // step past '{{/each}}'
+  }
+
+  return result;
+}
+
+/**
+ * Process {{#if KEY}}...{{/if}} blocks in a template string.
+ * Renders the inner block only when ctx[KEY] is truthy and non-empty.
+ * Uses lazy regex — {{#if}} blocks must not be nested.
+ */
+function processIf(tmpl, ctx) {
+  return tmpl.replace(
+    /\{\{#if (\w+)\}\}([\s\S]*?)\{\{\/if\}\}/g,
+    (_, key, inner) => {
+      const val = ctx[key];
+      return (val != null && val !== '' && val !== false) ? inner : '';
     }
   );
-  // Top-level scalars
+}
+
+/**
+ * Render a block of template text against a data object.
+ * Handles nested {{#each}} at any depth, and {{#if}} conditionals.
+ */
+function renderBlock(block, ctx) {
+  block = processIf(block, ctx);
+  block = processEach(block, ctx, (inner, item) => renderScalars(inner, item));
+  return renderScalars(block, ctx);
+}
+
+/**
+ * Full render: handle top-level {{#each}} loops, {{#if}} conditionals, then scalars.
+ */
+function render(tmpl, ctx) {
+  tmpl = processEach(tmpl, ctx, (block, item) => renderBlock(block, item));
+  tmpl = processIf(tmpl, ctx);
   return renderScalars(tmpl, ctx);
 }
 

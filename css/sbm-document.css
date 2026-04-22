@@ -107,9 +107,17 @@ body {
   /* Hide interactive UI */
   .sbm-print-fab { display: none !important; }
 
-  /* KEY INSIGHT: Reduce font sizes ~20-25% for print.
-     10pt body looks good on screen but maps to ~13.3px
-     which crowds a letter sheet. 7.8pt prints cleanly. */
+  /* Force background colors and images to print.
+     Without this browsers strip colored banners, leaving
+     white-on-white text (e.g. the resume header h1).    */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Default font reduction for non-resume templates.
+     Resume templates override this with their own rules. */
   body { font-size: 7.8pt; line-height: 1.28; }
 
   /* KEY INSIGHT: min-height: 0 removes the 11in guard

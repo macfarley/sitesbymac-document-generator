@@ -1,20 +1,36 @@
 # SitesByMac Document Generator
 
-A zero-dependency, browser-native toolkit for producing professional, print-ready PDF documents. Open any template in a browser → click **Save as PDF**. No headless Chrome, no build tools, no server required.
+A zero-dependency, browser-native toolkit for producing professional, print-ready PDF documents. Open any template in a browser, click **Save as PDF**. No headless Chrome, no build tools, no server required.
 
 ---
 
 ## How It Works
 
-The core insight: `@page { margin: 0 }` hands full bleed control to CSS. The `.sbm-page` wrapper replicates a US Letter sheet on screen with padding, then a compact `@media print` block scales everything ~20–25% smaller for clean print output. A floating **Save as PDF** button calls `window.print()`, which triggers the browser's built-in PDF export dialog.
+The pipeline is: **JSON data + HTML template → `generate.js` → self-contained HTML → browser Print → PDF.**
 
-Three design decisions make it work:
+Key CSS decisions that make print work:
 
-| Decision | Reason |
+| Decision | Why |
 |---|---|
-| `@page margin: 0` | Full bleed — CSS controls all margins |
-| `min-height: 0` on print | Lets multi-page docs flow naturally |
-| Font size reduction in `@media print` | 10pt looks right on screen, 7.8pt prints cleanly on letter paper |
+| `@page { margin: 0 }` | Full bleed — CSS controls all margins via `.sbm-page` padding |
+| `print-color-adjust: exact` | Forces browser to render background colors (without this, colored headers vanish) |
+| `min-height: 0` on print | Lets multi-page docs flow naturally past 11in |
+| No font size reduction below 10pt | Minimum readable size on a hard copy for a human being |
+| CSS inlined by default | Output file must be self-contained — opened from Downloads, emailed, or shared, the CSS can't be a relative `../` path |
+
+---
+
+## Templates
+
+| Template | Data file pattern | Use |
+|---|---|---|
+| `resume-ats-1page.html` | `resume-ats-*-data.json` | 1-page ATS resume, single column, 10pt floor |
+| `resume-federal.html` | `resume-federal-*-data.json` | 2-page federal/technical resume, single column, full projects section |
+| `resume-two-col.html` | `resume-data.json` | Stylized 2-column resume for interview hard copies |
+| `letterhead-letter.html` | `letter-data.json` | Business letter on SitesByMac letterhead |
+| `proposal.html` | `proposal-data.json` | Client proposal with pricing table |
+| `final-delivery-receipt.html` | `receipt-data.json` | Project closure and client acceptance |
+| `service-contract.html` | _(print-fillable, no data)_ | Web dev service agreement |
 
 ---
 
@@ -24,59 +40,110 @@ Three design decisions make it work:
 sitesbymac-document-generator/
 ├── css/
 │   └── sbm-document.css              # Core stylesheet — all styles live here
-├── templates/
-│   ├── resume-two-col.html           # Two-column resume (banner header)
-│   ├── letterhead-letter.html        # Business letter on SitesByMac letterhead
-│   ├── proposal.html                 # Client proposal with pricing table
-│   ├── service-contract.html         # Web dev service agreement (print-fillable)
-│   └── final-delivery-receipt.html   # Project closure & client acceptance
+├── templates/                        # HTML templates with {{token}} placeholders
+├── examples/                         # JSON data files (personal/client files gitignored)
 ├── assets/
 │   ├── axlotl.png                    # McAxl mascot logo
-│   └── signature.png                 # Pre-filled signature image (optional)
-├── examples/
-│   ├── resume-data.json              # Sample data for resume template
-│   ├── letter-data.json              # Sample data for letter template
-│   ├── proposal-data.json            # Sample data for proposal template
-│   └── receipt-data.json             # Sample data for final-delivery-receipt
+│   ├── signature.png                 # Pre-filled signature image (optional)
+│   └── Mac-McCoy-Resume-*.pdf        # Published resume PDF (intentionally committed)
 ├── scripts/
-│   └── generate.js                   # CLI data-injection & asset-inlining tool
-├── output/                           # .gitignored — generated files go here
+│   └── generate.js                   # CLI: injects data, inlines CSS, writes output HTML
+├── output/                           # .gitignored — all generated files go here
 ├── LICENSE
 ├── package.json
 └── README.md
 ```
 
-> **Client data files** — name them with the client slug (e.g. `smith-wedding-receipt-data.json`) and they will be caught by `.gitignore` automatically. Never commit files containing real client names, URLs, or credentials.
-
 ---
 
 ## Quick Start
 
-### Option A — Static fill-in (no tooling)
-
-1. Open any template in your browser directly from the filesystem.
-2. For `service-contract.html` and `final-delivery-receipt.html`, blank fields are ready to type into on screen — or print and hand-write.
-3. Click **Save as PDF** → browser PDF dialog → **Save**.
-
-### Option B — Data injection via CLI
+### Generate a document
 
 ```bash
-node scripts/generate.js templates/resume-two-col.html examples/resume-data.json output/resume.html
-node scripts/generate.js templates/proposal.html examples/proposal-data.json output/proposal.html --inline-css
-node scripts/generate.js templates/final-delivery-receipt.html examples/receipt-data.json output/receipt.html --inline-css
+node scripts/generate.js <template> <data-json> [output-html]
 ```
 
-Or use the npm shortcuts:
+CSS is inlined automatically — the output is a fully self-contained HTML file. Open it in any browser, click **Save as PDF**.
 
 ```bash
-npm run example:resume
+# Resume variants
+npm run resume:ats        # 1-page ATS
+npm run resume:federal    # 2-page federal/technical
+npm run resume:stylized   # 2-column interview hard copy
+
+# Other documents
+npm run example:letter
 npm run example:proposal
 npm run example:receipt
 ```
 
-### `--inline-css` flag
+### Flag
 
-Embeds the stylesheet **and all local images** as inline `<style>` / base64 `data:` URIs, producing a fully self-contained HTML file with no external dependencies. Recommended for any document you send to a client.
+`--no-inline-css` — keeps `<link>` tags instead of inlining. Use during template development when you want live CSS reloads without regenerating.
+
+---
+
+## Template Syntax
+
+```
+{{KEY}}                  scalar value from the JSON root
+{{#each ARRAY}}          loop over a top-level array
+  {{PROP}}               property on each item
+  {{#each NESTED}}       nested loop (any depth)
+    {{PROP}}
+  {{/each}}
+{{/each}}
+{{#if KEY}}...{{/if}}    render block only when KEY is truthy and non-empty
+```
+
+---
+
+## 1-Page Resume: Content Ceiling
+
+At **10pt minimum font / 1.33 line-height / 0.45in margins** on US Letter:
+
+- **Usable body height:** ~7.7in ≈ **41 text lines**
+- **Header block:** ~3 lines (name 16pt + tagline + contact row)
+- **4 section labels + dividers:** ~5 lines total
+- **Remaining for content:** ~33 lines
+
+Approximate line budget per section:
+
+| Section | Max lines | Notes |
+|---|---|---|
+| Summary | 3 | ~220 chars. One tight paragraph. |
+| Skills | 4-5 | Merge thin categories. Each group = ~1.5 lines. |
+| Experience headers | 1 per job | Title, org, location, dates all on one line. |
+| Bullets | 1-1.5 per bullet | 90 char soft wrap limit. 10-12 bullets total. |
+| Education | 1-2 per entry | Degree name + dates on one line, detail on second. |
+
+**JSON data size is not the meaningful limit** — line wraps are. A single 200-char bullet wraps to 2-3 lines and costs more space than three tight bullets. Keep bullets under 120 characters. Drop entries that don't add signal: manufacturing prior experience can collapse to one line, high school can drop the detail row.
+
+---
+
+## Print Gotchas
+
+- **Background colors disappearing:** missing `print-color-adjust: exact`. It is set globally in `sbm-document.css` — if your template uses a separate stylesheet, add it there too.
+- **Browser date/title printing at top/bottom:** the CSS link is broken (relative path not resolving). Always use the default inline mode — regenerate without `--no-inline-css`.
+- **Save as PDF button visible in PDF:** same cause as above — `@media print { display: none }` only works if the stylesheet loaded.
+- **2 sheets when targeting 1 page:** don't reduce font size below 10pt. Instead: shorten the summary, merge skill groups, collapse old experience to one line, cut low-signal bullets.
+
+---
+
+## Data File Conventions
+
+- **Personal resume data** (`resume-ats-*-data.json`, `resume-federal-*-data.json`) — gitignored. Contains real contact info.
+- **Client data** — name with client slug, e.g. `smith-proposal-data.json`. Caught by gitignore pattern `examples/client-*`.
+- **Generic examples** (`resume-data.json`, `letter-data.json`, etc.) — safe to commit, contain placeholder data.
+- **Published PDF** (`assets/Mac-McCoy-Resume-*.pdf`) — intentionally committed for employer discoverability.
+
+---
+
+## License
+
+[CC BY-NC 4.0](LICENSE) — free to use and adapt for personal and non-commercial purposes. Attribution required.
+
 
 ---
 
