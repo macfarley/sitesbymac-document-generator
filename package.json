@@ -6,11 +6,12 @@
   "scripts": {
     "example:resume": "node scripts/generate.js templates/resume-two-col.html examples/resume-data.json output/resume.html",
     "example:letter": "node scripts/generate.js templates/letterhead-letter.html examples/letter-data.json output/letter.html",
-    "example:proposal": "node scripts/generate.js templates/proposal.html examples/proposal-data.json output/proposal.html --inline-css"
+    "example:proposal": "node scripts/generate.js templates/proposal.html examples/proposal-data.json output/proposal.html --inline-css",
+    "example:receipt": "node scripts/generate.js templates/final-delivery-receipt.html examples/receipt-data.json output/receipt.html --inline-css"
   },
   "keywords": ["pdf", "resume", "proposal", "contract", "letterhead", "html-to-pdf", "sitesbymac"],
   "author": "Travis \"Mac\" McCoy <mac@sitesbymac.dev> (https://sitesbymac.dev)",
-  "license": "MIT",
+  "license": "CC-BY-NC-4.0",
   "engines": {
     "node": ">=16"
   }

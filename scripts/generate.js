@@ -132,12 +132,39 @@ function inlineStylesheets(html, templateDir) {
   );
 }
 
+// ── Optional: inline images ─────────────────────────────
+
+/**
+ * Replace relative <img src="..."> paths with base64 data URIs.
+ * Makes the output fully self-contained (no external file deps).
+ */
+function inlineImages(html, templateDir) {
+  return html.replace(
+    /<img([^>]*?)\ssrc=["']([^"']+)["']([^>]*)>/gi,
+    (tag, before, src, after) => {
+      if (/^(https?:\/\/|data:)/i.test(src)) return tag;
+      const imgPath = path.resolve(templateDir, src);
+      if (!fs.existsSync(imgPath)) {
+        console.warn(`  Warning: image not found, skipping inline: ${imgPath}`);
+        return tag;
+      }
+      const ext  = path.extname(imgPath).slice(1).toLowerCase();
+      const mime = ext === 'svg' ? 'image/svg+xml'
+                 : ext === 'jpg' ? 'image/jpeg'
+                 : `image/${ext}`;
+      const b64  = fs.readFileSync(imgPath).toString('base64');
+      return `<img${before} src="data:${mime};base64,${b64}"${after}>`;
+    }
+  );
+}
+
 // ── Run ──────────────────────────────────────────────────
 
 let output = render(template, data);
 
 if (inlineCss) {
   output = inlineStylesheets(output, path.dirname(templatePath));
+  output = inlineImages(output, path.dirname(templatePath));
 }
 
 if (outputArg) {

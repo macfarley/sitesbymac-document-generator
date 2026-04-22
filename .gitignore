@@ -1,2 +1,8 @@
 output/
 *.DS_Store
+
+# Client-specific data files contain real names, URLs, passwords — keep local only.
+# Convention: name client files with the client slug, e.g. smith-wedding-receipt-data.json
+# The example files (receipt-data.json, proposal-data.json, etc.) are safe to commit.
+examples/*-and-*
+examples/client-*

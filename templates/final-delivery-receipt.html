@@ -7,28 +7,137 @@
   <link rel="stylesheet" href="../css/sbm-document.css" />
   <style>
     .receipt-body {
-      font-size: 9.5pt;
-      line-height: 1.65;
+      font-size: 9pt;
+      line-height: 1.5;
       color: var(--dark);
     }
-    .receipt-body p { margin-bottom: 10px; }
+    .receipt-body p { margin-bottom: 6px; }
 
     /* The acceptance statement is the hero element — give it weight */
     .acceptance-statement {
       border: 2px solid var(--accent);
       border-radius: 6px;
-      padding: 16px 20px;
-      margin: 20px 0;
-      font-size: 10pt;
-      line-height: 1.7;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 9pt;
+      line-height: 1.55;
       color: var(--dark);
       background: var(--accent-light);
     }
     .acceptance-statement strong { color: var(--accent); }
 
+    .pricing-note {
+      font-size: 8.5pt;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    /* Credentials block */
+    .credentials-block {
+      border: 2px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 14px;
+      margin: 6px 0;
+      background: var(--accent-light);
+      font-size: 9pt;
+    }
+    .credentials-block table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 6px;
+    }
+    .credentials-block td {
+      padding: 2px 10px 2px 0;
+      vertical-align: top;
+    }
+    .credentials-block td:first-child {
+      font-weight: 700;
+      white-space: nowrap;
+      width: 1%;
+    }
+    .credentials-block .cred-value {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 10pt;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .credentials-security {
+      font-size: 8pt;
+      color: #555;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 2px;
+    }
+    .credentials-security strong { color: var(--dark); }
+
+    /* Pre-filled signature image */
+    /*
+     * Underline is in normal flow OUTSIDE the image-wrap so flex-end
+     * alignment gives both the sig line and date line the exact same
+     * y-position — like a real printed form.
+     * The image-wrap sits above, overlapping the line slightly so the
+     * ink appears to rest on it.
+     */
+    .sbm-sig-image-wrap {
+      height: 52px;
+      overflow: hidden;
+      margin-bottom: -3px;   /* slide image down so ink kisses the rule */
+    }
+    .sbm-sig-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 52%;
+      mix-blend-mode: multiply;
+    }
+    /* Pre-filled rows: underlines are just the rule, no blank write-on space */
+    .sbm-mac-sig-row .sbm-sig-underline { min-height: 0; }
+    /* Date value typed above the date rule */
+    .sbm-sig-date-value {
+      font-size: 9pt;
+      color: var(--dark);
+      text-align: right;
+      padding-bottom: 2px;
+    }
     @media print {
-      .receipt-body   { font-size: 7.8pt; line-height: 1.5; }
-      .acceptance-statement { font-size: 8pt; padding: 10px 14px; margin: 12px 0; }
+      .sbm-sig-image-wrap { height: 40px; margin-bottom: -2px; }
+      .sbm-sig-date-value { font-size: 7.5pt; }
+    }
+
+    @media print {
+      .credentials-block { padding: 8px 12px; }
+      .credentials-block td { font-size: 7.8pt; padding: 2px 8px 2px 0; }
+      .credentials-block .cred-value { font-size: 8.5pt; }
+      .credentials-security { font-size: 6.5pt; }
+    }
+
+    /* Two-column signature layout */
+    .sbm-sig-two-col {
+      display: flex;
+      gap: 40px;
+      margin-top: 8px;
+    }
+    .sbm-sig-party {
+      flex: 1;
+      min-width: 0;
+    }
+    .sbm-sig-party .sbm-sig-block { margin-top: 10px; }
+    .sbm-sig-party .sbm-sig-block:first-child { margin-top: 0; }
+
+    @media print {
+      .sbm-sig-two-col { gap: 28px; }
+    }
+
+    @media print {
+      .receipt-body   { font-size: 7pt; line-height: 1.35; }
+      .acceptance-statement { font-size: 7.5pt; padding: 7px 10px; margin: 8px 0; }
+      .sbm-section-heading  { margin-top: 8px; margin-bottom: 5px; font-size: 9pt; }
+      .sbm-proposal-title   { font-size: 14pt; }
+      .sbm-proposal-subtitle { font-size: 7pt; margin-bottom: 2px; }
+      .sbm-sig-two-col      { margin-top: 4px; }
+      .sbm-sig-block        { margin-top: 8px !important; }
     }
   </style>
 </head>
@@ -62,47 +171,60 @@
   <div class="sbm-section-heading">Project Details</div>
   <div class="receipt-body">
     <p>
-      <strong>Client:</strong>&nbsp;
-      <span class="sbm-field">Client full name</span>
+      <strong>Client:</strong>&nbsp;{{clientName}}
       &nbsp;&nbsp;
-      <strong>Business / Organization:</strong>&nbsp;
-      <span class="sbm-field">Business name or N/A</span>
+      <strong>Business / Organization:</strong>&nbsp;{{businessName}}
     </p>
     <p>
-      <strong>Project:</strong>&nbsp;
-      <span class="sbm-field-wide">Brief description of the website / project delivered</span>
+      <strong>Project:</strong>&nbsp;{{projectDescription}}
     </p>
     <p>
       <strong>Primary delivery URL:</strong>&nbsp;
-      <span class="sbm-field-wide">https://</span>
+      <a href="{{deliveryUrl}}">{{deliveryUrl}}</a>
     </p>
     <p>
-      <strong>Original agreement date:</strong>&nbsp;
-      <span class="sbm-field">Date</span>
-      &nbsp;&nbsp;
-      <strong>Delivery date:</strong>&nbsp;
-      <span class="sbm-field">Date</span>
+      <strong>Delivery date:</strong>&nbsp;{{deliveryDate}}
     </p>
     <p>
-      <strong>Total investment:</strong>&nbsp; $<span class="sbm-field" style="min-width:80px;">Amount</span>
+      <strong>Total investment:</strong>&nbsp;${{totalInvestment}}
       &nbsp;&nbsp;
-      <strong>Final payment method:</strong>&nbsp;
-      <span class="sbm-field">Cash / Venmo / Check / Other</span>
+      <strong>Final payment method:</strong>&nbsp;{{paymentMethod}}
     </p>
+    <p class="pricing-note">{{pricingNote}}</p>
   </div>
 
   <!-- ── DELIVERABLES CHECKLIST ─────────────────────────── -->
   <div class="sbm-section-heading">Delivered Items</div>
   <ul class="sbm-deliverable-list">
     <li class="sbm-deliverable-item">Custom website deployed and live at the agreed domain</li>
-    <li class="sbm-deliverable-item">Source code transferred / repository access granted</li>
-    <li class="sbm-deliverable-item">Login credentials and account access handed off to Client</li>
-    <li class="sbm-deliverable-item">Brief walkthrough / orientation completed with Client</li>
-    <li class="sbm-deliverable-item">
-      Additional deliverables:&nbsp;
-      <span class="sbm-field-wide">List any extras or leave blank</span>
-    </li>
+    <li class="sbm-deliverable-item">Admin login credentials provided (see below) &mdash; codebase retained by SitesByMac.dev; open-source infrastructure documented at <a href="https://github.com/macfarley/weddings-demo">github.com/macfarley/weddings-demo</a></li>
+    <li class="sbm-deliverable-item">Site orientation and feature walkthrough completed with Client</li>
+    {{#each additionalDeliverables}}
+    <li class="sbm-deliverable-item">{{text}}</li>
+    {{/each}}
   </ul>
+
+  <!-- ── LOGIN CREDENTIALS ───────────────────────────── -->
+  <div class="sbm-section-heading">Admin Login Credentials</div>
+  <div class="credentials-block">
+    <table>
+      <tr>
+        <td>Admin URL:</td>
+        <td><span class="cred-value">{{adminUrl}}</span>
+          &nbsp;<em style="font-size:8pt;color:#666;">(not linked from the site &mdash; type directly into your browser)</em>
+        </td>
+      </tr>
+      <tr>
+        <td>Password:</td>
+        <td><span class="cred-value">{{adminPassword}}</span></td>
+      </tr>
+    </table>
+    <div class="credentials-security">
+      <strong>Security notice:</strong> Please commit your password to memory.
+      Once you have done so, <strong>redact or securely file this receipt</strong> &mdash;
+      do not leave it in an accessible inbox or unsecured location.
+    </div>
+  </div>
 
   <!-- ── CLIENT ACCEPTANCE STATEMENT ──────────────────── -->
   <div class="sbm-section-heading">Client Acceptance Statement</div>
@@ -113,16 +235,12 @@
     the date below.&rdquo;
   </div>
 
-  <!-- ── NOTES ─────────────────────────────────────────── -->
+  <!-- ── NOTES (commented out to keep document single-page) ──
   <div class="sbm-section-heading">Notes / Additional Comments</div>
   <div class="receipt-body">
-    <p>
-      <span class="sbm-field-wide">&nbsp;</span>
-    </p>
-    <p>
-      <span class="sbm-field-wide">&nbsp;</span>
-    </p>
+    <p>{{notes}}</p>
   </div>
+  ── -->
 
   <!-- ── SIGNATURES ─────────────────────────────────────── -->
   <div class="sbm-section-heading">Signatures</div>
@@ -134,37 +252,50 @@
     </p>
   </div>
 
-  <div class="sbm-sig-block">
-    <div class="sbm-sig-line">
-      <div class="sbm-sig-underline"></div>
-      <div class="sbm-sig-label">Client Signature</div>
-    </div>
-    <div class="sbm-sig-line-short">
-      <div class="sbm-sig-underline"></div>
-      <div class="sbm-sig-label">Date</div>
-    </div>
-  </div>
+  <div class="sbm-sig-two-col">
 
-  <div class="sbm-sig-block">
-    <div class="sbm-sig-line">
-      <div class="sbm-sig-underline"></div>
-      <div class="sbm-sig-label">Client Printed Name</div>
+    <!-- Client -->
+    <div class="sbm-sig-party">
+      <div class="sbm-sig-block">
+        <div class="sbm-sig-line">
+          <div class="sbm-sig-underline"></div>
+          <div class="sbm-sig-label">Client Signature</div>
+        </div>
+        <div class="sbm-sig-line-short">
+          <div class="sbm-sig-underline"></div>
+          <div class="sbm-sig-label">Date</div>
+        </div>
+      </div>
+      <div class="sbm-sig-block">
+        <div class="sbm-sig-line">
+          <div class="sbm-sig-underline"></div>
+          <div class="sbm-sig-label">Client Printed Name</div>
+        </div>
+        <div class="sbm-sig-line-short">
+          <div class="sbm-sig-underline"></div>
+          <div class="sbm-sig-label">Client Email</div>
+        </div>
+      </div>
     </div>
-    <div class="sbm-sig-line-short">
-      <div class="sbm-sig-underline"></div>
-      <div class="sbm-sig-label">Client Email</div>
-    </div>
-  </div>
 
-  <div class="sbm-sig-block">
-    <div class="sbm-sig-line">
-      <div class="sbm-sig-underline"></div>
-      <div class="sbm-sig-label">Travis &ldquo;Mac&rdquo; McCoy &mdash; SitesByMac.dev</div>
+    <!-- SitesByMac.dev -->
+    <div class="sbm-sig-party">
+      <div class="sbm-sig-block sbm-mac-sig-row" style="align-items: flex-end;">
+        <div class="sbm-sig-line">
+          <div class="sbm-sig-image-wrap">
+            <img src="../assets/signature.png" alt="Mac McCoy signature" class="sbm-sig-img" />
+          </div>
+          <div class="sbm-sig-underline"></div>
+          <div class="sbm-sig-label">Travis &ldquo;Mac&rdquo; McCoy &mdash; SitesByMac.dev</div>
+        </div>
+        <div class="sbm-sig-line-short">
+          <div class="sbm-sig-date-value">{{deliveryDate}}</div>
+          <div class="sbm-sig-underline"></div>
+          <div class="sbm-sig-label">Date</div>
+        </div>
+      </div>
     </div>
-    <div class="sbm-sig-line-short">
-      <div class="sbm-sig-underline"></div>
-      <div class="sbm-sig-label">Date</div>
-    </div>
+
   </div>
 
   <!-- ── FOOTER ──────────────────────────────────────────── -->
