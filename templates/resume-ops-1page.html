@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{name}} &mdash; Resume</title>
+  <link rel="stylesheet" href="../css/sbm-document.css" />
+  <style>
+    /* ── Ops / 1-Page Verified-Skills Resume ─────────── */
+
+    /* Header — plain colored banner, no badge */
+    .sbm-doc-header    { padding: 10px 16px 8px !important; margin-bottom: 10px !important; }
+    .sbm-doc-header h1 { font-size: 17pt !important; margin-bottom: 2px !important; }
+    .sbm-contact-row   { font-size: 10pt !important; gap: 2px 12px !important; justify-content: center !important; }
+
+    .sbm-section-label {
+      font-size: 10.5pt !important;
+      letter-spacing: 0.09em !important;
+      margin-top: 0.6em !important;
+      margin-bottom: 0.18em !important;
+      padding-bottom: 2px !important;
+    }
+    .sbm-section-label.first { margin-top: 0 !important; }
+
+    .sbm-section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 0 0.3em;
+    }
+
+    .sbm-summary { font-size: 10pt !important; line-height: 1.42 !important; }
+
+    /* Core Skills — 2-column grid */
+    .sbm-skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 14px;
+      margin-bottom: 2px;
+    }
+    .sbm-skill-item { font-size: 10pt; line-height: 1.33; }
+
+    /* Jobs */
+    .sbm-job        { margin-bottom: 0.6em; }
+    .sbm-job-header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+    .sbm-job-title-line { flex: 1; min-width: 0; }
+    .sbm-job-title      { font-size: 10.5pt !important; font-weight: 700; }
+    .sbm-job-org-inline { font-size: 10pt !important; font-weight: 400; color: var(--muted); }
+    .sbm-job-meta       { font-size: 10pt !important; font-style: italic; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+    .sbm-job-bullets    { padding-left: 1.2em; margin: 1px 0 0 0; }
+    .sbm-job-bullet     { font-size: 10pt !important; line-height: 1.35 !important; }
+
+    /* Education — 1 line per entry */
+    .sbm-edu-item       { margin-bottom: 2px; font-size: 10pt; line-height: 1.38; }
+    .sbm-edu-degree-name { font-weight: 700; }
+    .sbm-edu-org        { color: var(--muted); }
+    .sbm-edu-dates      { font-style: italic; color: var(--muted); }
+
+    /* Additional Qualifications — inline */
+    .sbm-addl-quals { font-size: 10pt !important; line-height: 1.42; color: #333; }
+
+    /* Page-break safety */
+    .sbm-section-label { page-break-after: avoid; }
+    .sbm-section-divider { page-break-after: avoid; }
+    .sbm-job { page-break-inside: avoid; }
+    .sbm-edu-item { page-break-inside: avoid; }
+
+    .sbm-footer { font-size: 10pt !important; text-align: center; border-top: 1px solid var(--border); padding-top: 5px; margin-top: 8px; }
+
+    /* ── Print ──────────────────────────────────────────── */
+    @media print {
+      body { font-size: 10pt !important; line-height: 1.3 !important; }
+      .sbm-page { padding: 0.4in 0.5in 0.5in !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; }
+
+      .sbm-doc-header    { padding: 8px 14px 6px !important; margin-bottom: 8px !important; }
+      .sbm-doc-header h1 { font-size: 15pt !important; }
+      .sbm-contact-row   { font-size: 10pt !important; gap: 1px 10px !important; }
+
+      .sbm-section-label       { font-size: 10pt !important; margin-top: 0.65em !important; margin-bottom: 0.15em !important; padding-bottom: 1px !important; }
+      .sbm-section-label.first { margin-top: 0 !important; }
+      .sbm-section-divider     { margin: 0 0 0.25em !important; }
+
+      .sbm-summary { font-size: 10pt !important; line-height: 1.3 !important; }
+
+      .sbm-skills-grid { gap: 1px 10px !important; margin-bottom: 0 !important; }
+      .sbm-skill-item  { font-size: 10pt !important; line-height: 1.28 !important; }
+
+      .sbm-job        { margin-bottom: 0.6em !important; }
+      .sbm-job-header { gap: 5px !important; margin-bottom: 2px !important; }
+      .sbm-job-title  { font-size: 10pt !important; }
+      .sbm-job-org-inline { font-size: 10pt !important; }
+      .sbm-job-meta   { font-size: 10pt !important; }
+      .sbm-job-bullet { font-size: 10pt !important; line-height: 1.35 !important; }
+
+      .sbm-edu-item        { font-size: 10pt !important; margin-bottom: 1px !important; line-height: 1.28 !important; }
+
+      .sbm-addl-quals { font-size: 10pt !important; line-height: 1.28 !important; }
+
+      .sbm-footer { font-size: 10pt !important; padding-top: 4px !important; margin-top: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+<button class="sbm-print-fab" onclick="window.print()">&#x1F4BE; Save as PDF</button>
+
+<div class="sbm-page">
+
+  <!-- ── HEADER ────────────────────────────────────────── -->
+  <header class="sbm-doc-header">
+    <h1>{{name}}</h1>
+    <div class="sbm-contact-row">
+      <span>{{location}}</span>
+      <span>{{phone}}</span>
+      <span>{{email}}</span>
+      <span>{{linkedin}}</span>
+      <span>{{website}}</span>
+    </div>
+  </header>
+
+  <!-- ── BODY ──────────────────────────────────────────── -->
+  <main>
+
+    <!-- Summary -->
+    <p class="sbm-section-label first">Summary</p>
+    <hr class="sbm-section-divider" />
+    <p class="sbm-summary">{{summary}}</p>
+
+    <!-- Core Skills — 2-column grid -->
+    <p class="sbm-section-label">Core Skills</p>
+    <hr class="sbm-section-divider" />
+    <div class="sbm-skills-grid">
+      {{#each coreSkills}}
+      <div class="sbm-skill-item">&bull; {{text}}</div>
+      {{/each}}
+    </div>
+
+    <!-- Professional Experience -->
+    <p class="sbm-section-label">Professional Experience</p>
+    <hr class="sbm-section-divider" />
+
+    {{#each jobs}}
+    <div class="sbm-job">
+      <div class="sbm-job-header">
+        <div class="sbm-job-title-line">
+          <span class="sbm-job-title">{{title}}</span>{{#if subLine}}<span class="sbm-job-org-inline"> &nbsp;&middot;&nbsp; {{subLine}}</span>{{/if}}
+        </div>
+        <span class="sbm-job-meta">{{dates}}</span>
+      </div>
+      <ul class="sbm-job-bullets">
+        {{#each bullets}}
+        <li class="sbm-job-bullet">{{text}}</li>
+        {{/each}}
+      </ul>
+    </div>
+    {{/each}}
+
+    <!-- Education -->
+    <p class="sbm-section-label">Education</p>
+    <hr class="sbm-section-divider" />
+
+    {{#each education}}
+    <div class="sbm-edu-item">
+      <span class="sbm-edu-degree-name">{{degreeTitle}}</span>{{#if degreeOrg}}<span class="sbm-edu-org"> &mdash; {{degreeOrg}}</span>{{/if}}{{#if degreeDates}}<span class="sbm-edu-dates"> &middot; {{degreeDates}}</span>{{/if}}{{#if detail}}<span class="sbm-edu-org"> &middot; {{detail}}</span>{{/if}}
+    </div>
+    {{/each}}
+
+    <!-- Additional Qualifications -->
+    <p class="sbm-section-label">Additional Qualifications</p>
+    <hr class="sbm-section-divider" />
+    <p class="sbm-addl-quals">{{additionalQualifications}}</p>
+
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="sbm-footer">
+    <span>{{name}} &nbsp;&middot;&nbsp; {{email}} &nbsp;&middot;&nbsp; {{phone}}</span>
+  </footer>
+
+</div>
+
+</body>
+</html>

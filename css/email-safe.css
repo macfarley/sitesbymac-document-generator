@@ -1,0 +1,130 @@
+/*
+ * email-safe.css
+ * ==============
+ * Shared reset and base styles for all SitesByMac email templates.
+ * This file is inlined by generate.js via <link rel="stylesheet">.
+ *
+ * WHAT THIS FILE IS
+ * -----------------
+ * Email HTML runs in a restricted, inconsistent environment — Outlook
+ * uses the Word rendering engine, Gmail strips <style> tags and most
+ * properties, and every client has its own quirks. This file contains
+ * only properties that are broadly safe across Gmail, Outlook, Apple
+ * Mail, Yahoo, and major mobile clients.
+ *
+ * WHAT IS SAFE IN EMAIL CSS
+ * -------------------------
+ *   OK:  font-family, font-size, font-weight, font-style, font-variant
+ *        color, background-color
+ *        padding, margin (with caveats — Outlook ignores margin on <p>)
+ *        border, border-top/right/bottom/left
+ *        line-height, letter-spacing, text-align, text-decoration
+ *        width (on tables), height (on tables and spacer tds)
+ *        display:block (on <img>), display:none (to hide)
+ *        vertical-align (on <td>)
+ *        white-space: nowrap
+ *
+ * WHAT IS UNSAFE IN EMAIL CSS
+ * ---------------------------
+ *   NO:  display:flex / grid / inline-flex
+ *        position: relative/absolute/fixed
+ *        float (unreliable)
+ *        border-radius           — Outlook renders square regardless
+ *        box-shadow              — stripped entirely
+ *        background-image        — unreliable, often blocked
+ *        CSS variables (--var)   — not supported in email clients
+ *        calc()                  — not supported
+ *        :hover, :focus          — stripped by Gmail
+ *        @keyframes / animation  — stripped
+ *        CSS Grid                — not supported
+ *        Flexbox                 — not supported in Outlook
+ *        overflow: hidden        — unreliable
+ *        max-width on <td>       — use wrapper tables with width instead
+ *        shorthand: margin/padding/font/background — expand them in <td>
+ *
+ * USAGE
+ * -----
+ * 1. Add to your email template:
+ *      <link rel="stylesheet" href="../css/email-safe.css" />
+ *
+ * 2. Keep brand colors and fonts in a second <style> block in the
+ *    template itself — generate.js will inline this file first.
+ *
+ * 3. The generate.js --no-inline-css flag skips this; don't use it
+ *    for email templates (inline CSS is required for email clients).
+ *
+ * 4. All client-specific overrides go in the template's own <style>
+ *    and <!--[if mso]> blocks — not here.
+ */
+
+/* ── Client-normalization resets ────────────────────── */
+body, table, td, a {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+/* Collapse table borders — prevents phantom spacing in Outlook */
+table, td {
+  mso-table-lspace: 0pt;
+  mso-table-rspace: 0pt;
+  border-collapse: collapse !important;
+}
+
+/* Image resets — required for Hotmail/Yahoo */
+img {
+  -ms-interpolation-mode: bicubic;
+  border: 0;
+  height: auto;
+  line-height: 100%;
+  outline: none;
+  text-decoration: none;
+}
+
+/* Body width lock — prevents Outlook from centering a narrow body */
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-width: 100%;
+}
+
+/* Remove default link blue in Windows Mail */
+a[x-apple-data-detectors] {
+  color: inherit !important;
+  text-decoration: none !important;
+  font-size: inherit !important;
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+}
+
+/* ── Mobile overrides ───────────────────────────────── */
+/*
+ * @media is supported by most modern email clients (Apple Mail,
+ * Gmail app, Samsung Mail) but NOT by Outlook desktop or Gmail
+ * webmail. Use only for progressive enhancement — never for
+ * layout-critical rules.
+ */
+@media screen and (max-width: 600px) {
+  /* Force full-width on the 600px container table */
+  .email-container {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Stack any two-column layout columns vertically */
+  .stack-col {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  /* Tighten padding on mobile for the body cell */
+  .pad-mobile {
+    padding: 20px 16px !important;
+  }
+
+  /* Hide desktop-only decorative elements */
+  .hide-mobile {
+    display: none !important;
+  }
+}

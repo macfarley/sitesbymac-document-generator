@@ -1,0 +1,20 @@
+{
+  "subject": "Your Project Is Live",
+  "brandName": "SitesByMac.dev",
+  "brandTagline": "Web Development & Technical Solutions",
+  "headline": "Your new website is ready.",
+  "salutation": "Hi Alex",
+  "paragraphs": [
+    {"text": "Great news — your site is live and fully deployed. Everything has been tested across Chrome, Firefox, Safari, and mobile. Your contact form is active and forwarding to your inbox."},
+    {"text": "You can log into the admin panel at any time to update content, add photos, or make edits. If anything looks off or you'd like a quick walkthrough, just reply to this email."},
+    {"text": "It's been a pleasure working on this project. I'm proud of how it came together and I think it really reflects your brand well."}
+  ],
+  "ctaText": "View Your Site",
+  "ctaUrl": "https://your-site.com",
+  "closing": "With appreciation",
+  "senderName": "Travis \"Mac\" McCoy",
+  "senderTitle": "Founder, SitesByMac.dev",
+  "senderEmail": "mac@sitesbymac.dev",
+  "footerLine1": "SitesByMac.dev · Dayton, OH · mac@sitesbymac.dev",
+  "footerLine2": "You're receiving this because you're a SitesByMac.dev client."
+}

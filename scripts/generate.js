@@ -17,6 +17,19 @@
  *   node scripts/generate.js templates/resume-ats-1page.html examples/resume-ats-analytics-data.json output/resume-ats-analytics.html
  *   node scripts/generate.js templates/letterhead-letter.html examples/letter-data.json output/letter.html
  *   node scripts/generate.js templates/proposal.html examples/proposal-data.json output/proposal.html --no-inline-css
+ *   node scripts/generate.js templates/email-basic.html examples/email-basic-data.json output/email-basic.html
+ *   node scripts/generate.js templates/email-basic.html examples/email-basic-data.json output/email-basic.html --inject-css=css/email-safe.css
+ *
+ * Email templates:
+ *   email-basic.html — Gmail/Outlook-safe HTML email. Table-based layout, inline-compatible
+ *   CSS, 600px container, bulletproof CTA button with Outlook VML fallback.
+ *   All CSS is inlined by default (no --no-inline-css flag needed).
+ *
+ * --inject-css=<path>
+ *   Read the named CSS file and inject it as a <style> block immediately before
+ *   </head>. Path is relative to the project root. Use this to push a shared
+ *   stylesheet into the output without adding a <link> tag to the template.
+ *   Example: --inject-css=css/email-safe.css
  *
  * Template syntax:
  *   {{KEY}}              — scalar value from data JSON
@@ -39,6 +52,11 @@ const flags      = process.argv.slice(2).filter(a => a.startsWith('--'));
 // Inline CSS by default — output must be self-contained to open from any location.
 // Pass --no-inline-css to keep <link> tags (useful during template development).
 const inlineCss  = !flags.includes('--no-inline-css');
+
+// --inject-css=<path>  Inject a named CSS file as a <style> block before </head>.
+// Path is relative to the project root.
+const injectCssFlag = flags.find(f => f.startsWith('--inject-css='));
+const injectCssFile = injectCssFlag ? injectCssFlag.slice('--inject-css='.length) : null;
 
 const [templateArg, dataArg, outputArg] = args;
 
@@ -222,6 +240,28 @@ function inlineImages(html, templateDir) {
   );
 }
 
+// ── Inject CSS file ─────────────────────────────────────
+
+/**
+ * If --inject-css=<file> was passed, read that CSS file and insert
+ * it as a <style> block immediately before </head> in the output.
+ * The path is resolved relative to the project root.
+ */
+function injectCss(html, cssFilePath) {
+  const absPath = path.resolve(root, cssFilePath);
+  if (!fs.existsSync(absPath)) {
+    console.error(`Error: --inject-css file not found: ${absPath}`);
+    process.exit(1);
+  }
+  const css = fs.readFileSync(absPath, 'utf8');
+  const tag = `<style>\n/* injected: ${cssFilePath} */\n${css}\n</style>`;
+  // Insert before </head>; fall back to prepending if </head> not found.
+  if (html.includes('</head>')) {
+    return html.replace('</head>', `${tag}\n</head>`);
+  }
+  return tag + '\n' + html;
+}
+
 // ── Run ──────────────────────────────────────────────────
 
 let output = render(template, data);
@@ -229,6 +269,10 @@ let output = render(template, data);
 if (inlineCss) {
   output = inlineStylesheets(output, path.dirname(templatePath));
   output = inlineImages(output, path.dirname(templatePath));
+}
+
+if (injectCssFile) {
+  output = injectCss(output, injectCssFile);
 }
 
 if (outputArg) {

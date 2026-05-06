@@ -10,7 +10,14 @@
     "example:receipt": "node scripts/generate.js templates/final-delivery-receipt.html examples/receipt-data.json output/receipt.html",
     "resume:ats": "node scripts/generate.js templates/resume-ats-1page.html examples/resume-ats-analytics-data.json output/resume-ats-analytics.html",
     "resume:federal": "node scripts/generate.js templates/resume-federal.html examples/resume-federal-analytics-data.json output/resume-federal-analytics.html",
-    "resume:stylized": "node scripts/generate.js templates/resume-two-col.html examples/resume-data.json output/resume-stylized.html"
+    "resume:stylized": "node scripts/generate.js templates/resume-two-col.html examples/resume-data.json output/resume-stylized.html",
+    "resume:sinclair-tech": "node scripts/generate.js templates/resume-tech-support.html examples/resume-sinclair-tech-data.json output/resume-sinclair-tech.html",
+    "resume:helpdesk": "node scripts/generate.js templates/resume-tech-support.html examples/resume-helpdesk-data.json output/resume-helpdesk.html",
+    "coverletter:helpdesk": "node scripts/generate.js templates/cover-letter-personal.html examples/cover-letter-helpdesk-data.json output/cover-letter-helpdesk.html",
+    "resume:helpspot-cs": "node scripts/generate.js templates/resume-cs-lead.html examples/resume-helpspot-cs-data.json output/resume-helpspot-cs.html",
+    "resume:verified-credentials": "node scripts/generate.js templates/resume-ops-1page.html examples/resume-verified-credentials-data.json output/resume-verified-credentials.html",
+    "banner:warrant-concert": "node scripts/package-banner.js templates/banner-ad-300x250.html examples/banner-concert-warrant-data.json warrant-concert-300x250",
+    "banner:warrant-concert:preview": "node scripts/generate.js templates/banner-ad-300x250.html examples/banner-concert-warrant-data.json output/banner-warrant-concert-preview.html"
   },
   "keywords": ["pdf", "resume", "proposal", "contract", "letterhead", "html-to-pdf", "sitesbymac"],
   "author": "Travis \"Mac\" McCoy <mac@sitesbymac.dev> (https://sitesbymac.dev)",

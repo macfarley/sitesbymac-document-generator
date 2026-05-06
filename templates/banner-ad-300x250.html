@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--
+    Standard Google/IAB ad.size meta tag.
+    Ad servers read this to verify dimensions at upload time.
+  -->
+  <meta name="ad.size" content="width=300,height=250" />
+  <title>{{eventName}} — {{bannerSize}} Banner Ad</title>
+  <!--
+    ── TEMPLATE TOKENS ──────────────────────────────────────────────────────────
+    Inject with: node scripts/generate.js templates/banner-ad-300x250.html
+                   examples/<your-data>.json output/<name>/index.html
+
+    Required tokens:
+      eventName       — Full event title (page title only)
+      bannerSize      — e.g. "300x250" (page title only)
+      headlineAct     — Primary act name  (large headline)
+      supportingAct1  — First supporting act
+      supportingAct2  — Second supporting act
+      venueName       — Venue display name
+      eventDate       — e.g. "August 16, 2026"
+      eventTime       — e.g. "7:00 PM"
+      ctaText         — Button label, e.g. "Get Tickets"
+      ticketUrl       — Destination URL when clicked
+      colorPrimary    — Hex, e.g. #6a2ca0  (purple)
+      colorSecondary  — Hex, e.g. #cfcfcf  (silver)
+      colorAccent     — Hex, e.g. #c62828  (red)
+      imgHeadline     — Headline act image (relative to ../assets/ OR full URL) → Scene 1
+      imgSupporting   — Supporting act image (relative to ../assets/ OR full URL) → Scene 2
+      imgVenue        — Venue crowd photo (relative to ../assets/ OR full URL) → Scene 3 background
+
+    ── SIZE NOTE ────────────────────────────────────────────────────────────────
+    Most ad networks enforce a 150KB total bundle weight.
+    For production delivery, set img1/img2/img3 to CDN URLs so images are
+    NOT inlined by the generator. Local paths (e.g. "band-warrant.jpg") will be
+    base64-inlined and will exceed the limit for typical photos.
+
+    Run with:  node scripts/generate.js ... --no-inline-css
+    to keep image src paths as-is (for multi-file zip package).
+    ────────────────────────────────────────────────────────────────────────────
+  -->
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ── Canvas ── */
+    html, body {
+      width: 300px;
+      height: 250px;
+      overflow: hidden;
+      background: #000;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #banner {
+      position: relative;
+      width: 300px;
+      height: 250px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #000;
+    }
+
+    /* ── Border glow ── */
+    #banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid {{colorPrimary}};
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    /* ── Scene base ── */
+    .scene {
+      position: absolute;
+      top: 0; left: 0;
+      width: 300px;
+      height: 250px;
+      opacity: 0;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       ANIMATION TIMING  (total loop: 12s)
+       Scene 1:  0s – 4s   (0% – 33%)
+       Scene 2:  4s – 8s   (33% – 67%)
+       Scene 3:  8s – 12s  (67% – 100%)
+       Each scene fades in over ~0.4s and out over ~0.4s at boundaries.
+    ───────────────────────────────────────────────────────────────── */
+    #scene-1 { animation: scene1 12s ease-in-out infinite; }
+    #scene-2 { animation: scene2 12s ease-in-out infinite; }
+    #scene-3 { animation: scene3 12s ease-in-out infinite; }
+
+    @keyframes scene1 {
+      0%   { opacity: 0; }
+      3%   { opacity: 1; }
+      30%  { opacity: 1; }
+      33%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes scene2 {
+      0%   { opacity: 0; }
+      33%  { opacity: 0; }
+      36%  { opacity: 1; }
+      63%  { opacity: 1; }
+      66%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes scene3 {
+      0%   { opacity: 0; }
+      66%  { opacity: 0; }
+      69%  { opacity: 1; }
+      97%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Reduced-motion: disable all animations, show static fallback only */
+    @media (prefers-reduced-motion: reduce) {
+      .scene           { animation: none !important; opacity: 0 !important; }
+      #static-fallback { display: flex !important; }
+    }
+
+    /* ── Scene 1 — Headline act ─────────────────────────── */
+    #scene-1 {
+      background: linear-gradient(160deg, {{colorPrimary}} 0%, #000 72%);
+    }
+    #scene-1 .band-img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 300px;
+      height: 175px;
+      object-fit: cover;
+      object-position: center top;
+    }
+    #scene-1 .img-fade {
+      position: absolute;
+      top: 115px; left: 0;
+      width: 300px; height: 60px;
+      background: linear-gradient(transparent, #000);
+    }
+    #scene-1 .content {
+      position: absolute;
+      bottom: 10px; left: 0; right: 0;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    /* ── Scene 2 — Supporting acts ──────────────────────── */
+    #scene-2 {
+      background: linear-gradient(180deg, #0d0010 0%, #000 100%);
+    }
+    #scene-2 .band-img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 300px;
+      height: 175px;
+      object-fit: cover;
+      object-position: center top;
+    }
+    #scene-2 .img-fade {
+      position: absolute;
+      top: 115px; left: 0;
+      width: 300px; height: 60px;
+      background: linear-gradient(transparent, #000);
+    }
+    #scene-2 .content {
+      position: absolute;
+      bottom: 8px; left: 0; right: 0;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    /* ── Scene 3 — Event details + CTA ─────────────────── */
+    #scene-3 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #scene-3 .venue-img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 300px;
+      height: 250px;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.35;
+    }
+    #scene-3 .venue-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, {{colorPrimary}}88 0%, #000 80%);
+    }
+    #scene-3 .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 14px;
+    }
+
+    /* ── Static fallback ─────────────────────────────────── */
+    #static-fallback {
+      display: none;
+      position: absolute;
+      top: 0; left: 0;
+      width: 300px;
+      height: 250px;
+      background: linear-gradient(160deg, {{colorPrimary}} 0%, #000 72%);
+      flex-direction: column;
+      cursor: pointer;
+    }
+    #static-fallback .band-img {
+      width: 300px;
+      height: 145px;
+      object-fit: cover;
+      object-position: center top;
+      flex-shrink: 0;
+    }
+    #static-fallback .img-fade {
+      position: absolute;
+      top: 90px; left: 0;
+      width: 300px; height: 55px;
+      background: linear-gradient(transparent, #000);
+    }
+    #static-fallback .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px 8px;
+      text-align: center;
+      gap: 3px;
+    }
+
+    /* ── Typography ─────────────────────────────────────── */
+    .label {
+      font-size: 9px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.65);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      display: block;
+    }
+    .headline {
+      font-family: Impact, "Arial Black", "Franklin Gothic Heavy", sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: {{colorSecondary}};
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 0.95;
+      text-shadow: 0 0 18px {{colorPrimary}}, 2px 2px 6px rgba(0,0,0,0.9);
+      display: block;
+    }
+    .headline-sm {
+      font-family: Impact, "Arial Black", "Franklin Gothic Heavy", sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: {{colorSecondary}};
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+      text-shadow: 0 0 12px {{colorPrimary}}, 1px 1px 4px rgba(0,0,0,0.9);
+      display: block;
+    }
+    .featuring {
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: 17px;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      display: block;
+    }
+    .detail {
+      font-size: 12px;
+      font-weight: 700;
+      color: {{colorSecondary}};
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      display: block;
+    }
+    .detail-sm {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.75);
+      letter-spacing: 0.05em;
+      display: block;
+    }
+    .accent-rule {
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: {{colorAccent}};
+      margin: 5px auto;
+    }
+
+    /* ── CTA button ─────────────────────────────────────── */
+    .cta-btn {
+      display: inline-block;
+      background: {{colorAccent}};
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 900;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 8px 20px;
+      border-radius: 2px;
+      text-decoration: none;
+      border: 2px solid {{colorSecondary}};
+      animation: pulse 1.8s ease-in-out infinite;
+      cursor: pointer;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 {{colorAccent}}99; }
+      50%       { box-shadow: 0 0 0 7px {{colorAccent}}00; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cta-btn { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="banner" onclick="handleClick()">
+
+  <!-- ── SCENE 1: Headline Act ─────────────────────────── -->
+  <div id="scene-1" class="scene">
+    <img class="band-img" src="../assets/{{imgHeadline}}" alt="{{headlineAct}}" />
+    <div class="img-fade"></div>
+    <div class="content">
+      <span class="label">Live in Concert</span>
+      <span class="headline">{{headlineAct}}</span>
+    </div>
+  </div>
+
+  <!-- ── SCENE 2: Supporting Acts ──────────────────────── -->
+  <div id="scene-2" class="scene">
+    <img class="band-img" src="../assets/{{imgSupporting}}" alt="{{supportingAct1}}" />
+    <div class="img-fade"></div>
+    <div class="content">
+      <span class="label">Also Featuring</span>
+      <span class="featuring">{{supportingAct1}}</span>
+      <span class="featuring">&amp; {{supportingAct2}}</span>
+    </div>
+  </div>
+
+  <!-- ── SCENE 3: Event Details + CTA ─────────────────── -->
+  <div id="scene-3" class="scene">
+    <img class="venue-img" src="../assets/{{imgVenue}}" alt="{{venueName}}" />
+    <div class="venue-overlay"></div>
+    <div class="content">
+      <span class="label">{{venueName}}</span>
+      <span class="accent-rule"></span>
+      <span class="headline-sm">{{headlineAct}}</span>
+      <span class="detail-sm">with {{supportingAct1}} &amp; {{supportingAct2}}</span>
+      <span class="accent-rule"></span>
+      <span class="detail">{{eventDate}}</span>
+      <span class="detail-sm" style="margin-bottom:10px;">{{eventTime}}</span>
+      <a class="cta-btn" href="javascript:void(0);" onclick="event.stopPropagation(); handleClick();">{{ctaText}}</a>
+    </div>
+  </div>
+
+  <!-- ── STATIC FALLBACK (prefers-reduced-motion) ──────── -->
+  <div id="static-fallback" onclick="handleClick()">
+    <img class="band-img" src="../assets/{{imgHeadline}}" alt="{{headlineAct}}" />
+    <div class="img-fade"></div>
+    <div class="content">
+      <span class="headline-sm">{{headlineAct}}</span>
+      <span class="detail-sm">with {{supportingAct1}} &amp; {{supportingAct2}}</span>
+      <span class="detail">{{eventDate}}</span>
+      <span class="detail-sm" style="margin-bottom:6px;">{{venueName}} &bull; {{eventTime}}</span>
+      <a class="cta-btn" href="javascript:void(0);" onclick="event.stopPropagation(); handleClick();">{{ctaText}}</a>
+    </div>
+  </div>
+
+</div><!-- #banner -->
+
+<script>
+  // ── clickTag handler ──────────────────────────────────
+  // Ad servers inject their own `clickTag` variable before this script runs.
+  // The fallback value here is used during local development / testing only.
+  // The `if (typeof clickTag === 'undefined')` guard prevents redeclaration errors
+  // when the ad server has already defined it.
+  if (typeof clickTag === 'undefined') {
+    var clickTag = '{{ticketUrl}}';
+  }
+
+  function handleClick() {
+    if (clickTag) {
+      window.open(clickTag, '_blank');
+    }
+  }
+
+  // ── Reduced-motion detection (JS safety net) ─────────
+  // CSS @media (prefers-reduced-motion) handles most browsers.
+  // This JS path provides a fallback for environments where CSS
+  // media queries may not apply (some sandboxed ad iframes).
+  (function () {
+    var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq && mq.matches) {
+      document.querySelectorAll('.scene').forEach(function (el) {
+        el.style.animation = 'none';
+        el.style.opacity   = '0';
+      });
+      var fb = document.getElementById('static-fallback');
+      if (fb) { fb.style.display = 'flex'; }
+    }
+  }());
+</script>
+
+</body>
+</html>

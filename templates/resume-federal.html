@@ -6,66 +6,113 @@
   <title>{{name}} &mdash; Resume</title>
   <link rel="stylesheet" href="../css/sbm-document.css" />
   <style>
-    /* ── Federal / Technical Resume: Screen styles ──────── */
-    .sbm-page           { overflow-wrap: break-word; word-break: break-word; }
-    .sbm-skills-group   { margin-bottom: 6px; }
-    .sbm-skills-label   { font-weight: 700; color: var(--accent); font-size: 8.5pt; }
-    .sbm-skills-text    { font-size: 8.5pt; color: #333; }
+    /* ── Federal / USAJOBS Resume ───────────────────────── */
+    .sbm-page         { overflow-wrap: break-word; word-break: break-word; }
 
-    .sbm-job-title-block { margin-bottom: 1px; }
-    .sbm-job-sub-line    { font-size: 8pt; color: var(--muted); }
-
-    .sbm-project         { margin-bottom: 10px; }
-    .sbm-project-name    {
-      font-size: 9pt;
-      font-weight: 700;
-      color: var(--dark);
-      margin-bottom: 3px;
+    /* Section divider rule */
+    .sbm-section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 0 6px;
     }
 
-    /* ── Federal / Technical Resume: Print styles ────────── */
-    /* No hard squeeze — allow natural 2-page flow            */
-    @media print {
-      body { font-size: 7.5pt !important; line-height: 1.3 !important; }
+    /* Skills groups */
+    .sbm-skills-group { margin-bottom: 5px; }
+    .sbm-skills-label { font-weight: 700; color: var(--accent); font-size: 9pt; }
+    .sbm-skills-text  { font-size: 9pt; color: #333; }
 
-      .sbm-page { padding: 0.4in !important; }
+    /* Sub-line (org + location) */
+    .sbm-job-sub-line { font-size: 9pt; color: var(--muted); margin-bottom: 3px; }
+
+    /* Federal job metadata row: hours, salary, supervisor */
+    .sbm-job-federal-meta {
+      font-size: 9pt;
+      color: var(--muted);
+      margin: 2px 0 5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 20px;
+    }
+    .sbm-job-federal-meta strong { color: var(--dark); font-weight: 600; }
+
+    /* Certification and Award items */
+    .sbm-cert-item, .sbm-award-item { margin-bottom: 5px; font-size: 9pt; }
+    .sbm-cert-name,  .sbm-award-name  { font-weight: 700; }
+    .sbm-cert-detail, .sbm-award-detail { color: var(--muted); }
+
+    /* Page 2 continuation note */
+    .sbm-continuation {
+      font-size: 8pt;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Tech skills grouped — extra breathing room vs. core competencies */
+    .sbm-tech-skills .sbm-skills-group { margin-bottom: 6px; }
+
+    /* ── Print — federal resume ──────────────────────────────────────────────
+       @page margin: 0.5in gives correct margins on ALL pages including page 2.
+       The browser may print date/URL in that margin zone if "Headers and footers"
+       is enabled in the print dialog — turn that off before saving as PDF.
+       (Chrome: More settings > uncheck "Headers and footers")
+    ── */
+    @media print {
+      @page { size: letter; margin: 0.5in; }
+      body { font-size: 11pt !important; line-height: 1.4 !important; }
+      .sbm-page { padding: 0 !important; }
 
       /* Header */
-      .sbm-doc-header   { padding: 9px 14px 7px !important; margin-bottom: 9px !important; }
-      .sbm-doc-header h1{ font-size: 14pt !important; }
-      .sbm-tagline      { font-size: 6.5pt !important; margin-bottom: 3px !important; }
-      .sbm-contact-row  { font-size: 6.3pt !important; gap: 2px 10px !important; }
+      .sbm-doc-header    { padding: 10px 16px 8px !important; margin-bottom: 10px !important; }
+      .sbm-doc-header h1 { font-size: 15pt !important; }
+      .sbm-tagline       { font-size: 11pt !important; margin-bottom: 3px !important; }
+      .sbm-contact-row   { font-size: 11pt !important; gap: 2px 12px !important; }
 
       /* Section labels */
-      .sbm-section-label       { font-size: 5.5pt !important; margin-top: 7px !important; margin-bottom: 3px !important; padding-bottom: 2px !important; }
+      .sbm-section-label       { font-size: 12pt !important; margin-top: 10px !important; margin-bottom: 2px !important; padding-bottom: 2px !important; }
       .sbm-section-label.first { margin-top: 0 !important; }
+      .sbm-section-divider     { margin: 0 0 4px !important; }
 
       /* Summary */
-      .sbm-summary { font-size: 7.2pt !important; line-height: 1.35 !important; }
+      .sbm-summary { font-size: 11pt !important; line-height: 1.4 !important; }
 
       /* Skills */
       .sbm-skills-group { margin-bottom: 2px !important; }
-      .sbm-skills-label { font-size: 6.8pt !important; }
-      .sbm-skills-text  { font-size: 6.8pt !important; }
+      .sbm-skills-label { font-size: 11pt !important; }
+      .sbm-skills-text  { font-size: 11pt !important; }
+
+      /* Continuation line (page 2 top) */
+      .sbm-continuation { font-size: 10pt !important; margin-bottom: 6px !important; padding-bottom: 4px !important; }
+      /* Tech skills grouped — more space than core competencies */
+      .sbm-tech-skills .sbm-skills-group { margin-bottom: 4px !important; }
 
       /* Jobs */
-      .sbm-job         { margin-bottom: 7px !important; }
-      .sbm-job-title   { font-size: 7.8pt !important; }
-      .sbm-job-sub-line{ font-size: 6.3pt !important; }
-      .sbm-job-meta    { font-size: 6.3pt !important; }
-      .sbm-job-bullet  { font-size: 6.8pt !important; line-height: 1.3 !important; }
-
-      /* Projects */
-      .sbm-project      { margin-bottom: 6px !important; }
-      .sbm-project-name { font-size: 7.8pt !important; }
+      .sbm-job              { margin-bottom: 10px !important; }
+      /* Keep the title + org + meta block together — never orphan a job header
+         at the bottom of a page without at least the first bullet following it. */
+      .sbm-job-title-block  { page-break-inside: avoid !important;
+                              page-break-after: avoid !important; }
+      .sbm-job-title        { font-size: 11pt !important; }
+      .sbm-job-sub-line     { font-size: 11pt !important; margin-bottom: 2px !important; }
+      .sbm-job-meta         { font-size: 11pt !important; }
+      .sbm-job-federal-meta { font-size: 11pt !important; margin: 2px 0 3px !important; }
+      /* orphans/widows: never leave fewer than 3 bullets alone on either side
+         of a page break within a long bullet list.                             */
+      .sbm-job-bullets      { orphans: 3 !important; widows: 3 !important; }
+      .sbm-job-bullet       { font-size: 11pt !important; line-height: 1.38 !important; }
 
       /* Education */
-      .sbm-edu-item   { margin-bottom: 3px !important; }
-      .sbm-edu-degree { font-size: 7.5pt !important; }
-      .sbm-edu-detail { font-size: 6.5pt !important; }
+      .sbm-edu-item   { margin-bottom: 4px !important; }
+      .sbm-edu-degree { font-size: 11pt !important; }
+      .sbm-edu-detail { font-size: 11pt !important; }
+
+      /* Certs and Awards */
+      .sbm-cert-item, .sbm-award-item { font-size: 11pt !important; margin-bottom: 3px !important; }
 
       /* Footer */
-      .sbm-footer { font-size: 6pt !important; padding-top: 4px !important; }
+      .sbm-footer { font-size: 10pt !important; padding-top: 5px !important; }
     }
   </style>
 </head>
@@ -92,12 +139,14 @@
   <!-- ── SINGLE-COLUMN BODY ────────────────────────────── -->
   <main>
 
-    <!-- Summary -->
+    <!-- 1. Summary -->
     <p class="sbm-section-label first">Summary</p>
+    <hr class="sbm-section-divider" />
     <p class="sbm-summary">{{summary}}</p>
 
-    <!-- Skills -->
-    <p class="sbm-section-label">Core Analytics and Technical Skills</p>
+    <!-- 2. Core Skills -->
+    <p class="sbm-section-label">{{skillsLabel}}</p>
+    <hr class="sbm-section-divider" />
     {{#each skillGroups}}
     <div class="sbm-skills-group">
       <span class="sbm-skills-label">{{label}}:</span>
@@ -105,48 +154,9 @@
     </div>
     {{/each}}
 
-    <!-- Experience -->
-    <p class="sbm-section-label">Professional Experience</p>
-
-    {{#each jobs}}
-    <div class="sbm-job">
-      <div class="sbm-job-header">
-        <div>
-          <div class="sbm-job-title-block">
-            <span class="sbm-job-title">{{title}}</span>
-          </div>
-          <div class="sbm-job-sub-line">
-            <span class="sbm-job-org">{{org}}</span>
-            &nbsp;&mdash;&nbsp;
-            <span>{{location}}</span>
-          </div>
-        </div>
-        <span class="sbm-job-meta">{{dates}}</span>
-      </div>
-      <ul class="sbm-job-bullets">
-        {{#each bullets}}
-        <li class="sbm-job-bullet">{{text}}</li>
-        {{/each}}
-      </ul>
-    </div>
-    {{/each}}
-
-    <!-- Technical Projects -->
-    <p class="sbm-section-label">Technical Projects</p>
-
-    {{#each projects}}
-    <div class="sbm-project">
-      <div class="sbm-project-name">{{name}}</div>
-      <ul class="sbm-job-bullets">
-        {{#each bullets}}
-        <li class="sbm-job-bullet">{{text}}</li>
-        {{/each}}
-      </ul>
-    </div>
-    {{/each}}
-
-    <!-- Education -->
-    <p class="sbm-section-label">Education and Training</p>
+    <!-- 3. Education -->
+    <p class="sbm-section-label">Education</p>
+    <hr class="sbm-section-divider" />
 
     {{#each education}}
     <div class="sbm-edu-item">
@@ -155,12 +165,115 @@
     </div>
     {{/each}}
 
+    <!-- 4. Work Experience -->
+    <p class="sbm-section-label">Professional Experience</p>
+    <hr class="sbm-section-divider" />
+
+    {{#each jobs}}
+    <div class="sbm-job" {{#if pageBreakBefore}}style="page-break-before:always;"{{/if}}>
+      {{#if pageBreakLabel}}<p class="sbm-continuation">{{pageBreakLabel}}</p>{{/if}}
+      <!-- sbm-job-title-block: page-break-after:avoid keeps title+meta
+           bound to the first bullets — no orphaned headers at page bottom -->
+      <div class="sbm-job-title-block">
+      <div class="sbm-job-header">
+        <div>
+          <span class="sbm-job-title">{{title}}</span>
+          <div class="sbm-job-sub-line">{{org}} &mdash; {{location}}</div>
+        </div>
+        <span class="sbm-job-meta">{{dates}}</span>
+      </div>
+      <div class="sbm-job-federal-meta">
+        {{#if hoursPerWeek}}<span><strong>Hours/Week:</strong> {{hoursPerWeek}}</span>{{/if}}{{#if salary}}<span><strong>Salary:</strong> {{salary}}</span>{{/if}}{{#if supervisor}}<span><strong>Supervisor:</strong> {{supervisor}}</span>{{/if}}
+      </div>
+      </div><!-- end sbm-job-title-block -->
+      <ul class="sbm-job-bullets">
+        {{#each bullets}}
+        <li class="sbm-job-bullet">{{text}}</li>
+        {{/each}}
+      </ul>
+    </div>
+    {{/each}}
+
+    <!-- 5. Technical Skills -->
+    {{#if hasTechnicalSkillGroups}}
+    <p class="sbm-section-label">Technical Skills</p>
+    <hr class="sbm-section-divider" />
+    <div class="sbm-tech-skills">
+    {{#each technicalSkillGroups}}
+    <div class="sbm-skills-group">
+      <span class="sbm-skills-label">{{label}}:</span>
+      <span class="sbm-skills-text">{{skills}}</span>
+    </div>
+    {{/each}}
+    </div>
+    {{/if}}
+    {{#if hasTechnicalSkills}}
+    <p class="sbm-section-label">Technical Skills</p>
+    <hr class="sbm-section-divider" />
+    <p class="sbm-summary">{{technicalSkills}}</p>
+    {{/if}}
+
+    <!-- 6. Certifications and Training -->
+    {{#if hasCertifications}}
+    <p class="sbm-section-label">Certifications and Training</p>
+    <hr class="sbm-section-divider" />
+    {{#each certifications}}
+    <div class="sbm-cert-item">
+      <span class="sbm-cert-name">{{name}}</span>{{#if issuer}}<span class="sbm-cert-detail"> &mdash; {{issuer}}</span>{{/if}}{{#if date}}<span class="sbm-cert-detail"> &middot; {{date}}</span>{{/if}}{{#if detail}}<span class="sbm-cert-detail"> &middot; {{detail}}</span>{{/if}}
+    </div>
+    {{/each}}
+    {{/if}}
+
+    <!-- 7. Awards and Recognition -->
+    {{#if hasAwards}}
+    <p class="sbm-section-label">Awards and Recognition</p>
+    <hr class="sbm-section-divider" />
+    {{#each awards}}
+    <div class="sbm-award-item">
+      <span class="sbm-award-name">{{name}}</span>{{#if org}}<span class="sbm-award-detail"> &mdash; {{org}}</span>{{/if}}{{#if date}}<span class="sbm-award-detail"> &middot; {{date}}</span>{{/if}}{{#if detail}}<span class="sbm-award-detail"> &middot; {{detail}}</span>{{/if}}
+    </div>
+    {{/each}}
+    {{/if}}
+
+    <!-- 8. Volunteer Experience -->
+    {{#if hasVolunteer}}
+    <p class="sbm-section-label">Volunteer Experience</p>
+    <hr class="sbm-section-divider" />
+    {{#each volunteerExperience}}
+    <div class="sbm-job">
+      <div class="sbm-job-title-block">
+      <div class="sbm-job-header">
+        <div>
+          <span class="sbm-job-title">{{title}}</span>
+          <div class="sbm-job-sub-line">{{org}} &mdash; {{location}}</div>
+        </div>
+        <span class="sbm-job-meta">{{dates}}</span>
+      </div>
+      <div class="sbm-job-federal-meta">
+        {{#if hoursPerWeek}}<span><strong>Hours/Week:</strong> {{hoursPerWeek}}</span>{{/if}}{{#if supervisor}}<span><strong>Supervisor:</strong> {{supervisor}}</span>{{/if}}
+      </div>
+      </div><!-- end sbm-job-title-block -->
+      <ul class="sbm-job-bullets">
+        {{#each bullets}}
+        <li class="sbm-job-bullet">{{text}}</li>
+        {{/each}}
+      </ul>
+    </div>
+    {{/each}}
+    {{/if}}
+
+    <!-- 9. Civic Involvement -->
+    {{#if additionalInfo}}
+    <p class="sbm-section-label">Civic Involvement</p>
+    <hr class="sbm-section-divider" />
+    <p class="sbm-summary">{{additionalInfo}}</p>
+    {{/if}}
+
   </main>
 
   <!-- ── FOOTER ─────────────────────────────────────────── -->
   <footer class="sbm-footer">
-    <span>{{name}} &nbsp;&middot;&nbsp; {{tagline}}</span>
-    <span>{{email}} &nbsp;&middot;&nbsp; {{phone}}</span>
+    <span>{{name}} &nbsp;&middot;&nbsp; {{email}} &nbsp;&middot;&nbsp; {{phone}}</span>
   </footer>
 
 </div><!-- END PAGE -->

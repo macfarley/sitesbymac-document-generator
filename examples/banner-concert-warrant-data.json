@@ -1,0 +1,25 @@
+{
+  "eventName": "Warrant / FireHouse / BulletBoys — Fraze Pavilion 2026",
+  "bannerSize": "300x250",
+  "headlineAct": "Warrant",
+  "supportingAct1": "FireHouse",
+  "supportingAct2": "BulletBoys",
+  "venueName": "Fraze Pavilion",
+  "eventDate": "August 16, 2026",
+  "eventTime": "7:00 PM",
+  "ctaText": "Get Tickets",
+  "ticketUrl": "https://www.ticketmaster.com/",
+  "colorPrimary": "#6a2ca0",
+  "colorSecondary": "#cfcfcf",
+  "colorAccent": "#c62828",
+  "imgHeadline": "Warrant-tourPoster.jpg",
+  "imgSupporting": "FireHouse.webp",
+  "imgVenue": "fraze-crowd.jpg",
+
+  "_notes": {
+    "images": "imgHeadline = Warrant tour poster (Scene 1). imgSupporting = FireHouse photo (Scene 2). imgVenue = Fraze Pavilion crowd shot (Scene 3 background). For production delivery (ad network 150KB limit), replace with CDN URLs — the generator will NOT inline external URLs.",
+    "colors": "colorPrimary drives gradient backgrounds and border glow. colorSecondary is the headline text color. colorAccent is the CTA button and accent rule.",
+    "generate_dev": "node scripts/generate.js templates/banner-ad-300x250.html examples/banner-concert-warrant-data.json output/banner-warrant-concert-300x250/index.html",
+    "package_zip": "node scripts/package-banner.js templates/banner-ad-300x250.html examples/banner-concert-warrant-data.json warrant-concert-300x250"
+  }
+}

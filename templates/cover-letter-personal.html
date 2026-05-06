@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{senderName}} &mdash; Cover Letter</title>
+  <link rel="stylesheet" href="../css/sbm-document.css" />
+  <style>
+    /* ── Personal Cover Letter — logo letterhead header ── */
+
+    /* Header wrapper — same treatment as resume-mac-ops */
+    .sbm-cl-header-wrap {
+      position: relative;
+      margin-top: 22px;
+      margin-bottom: 20px;
+      overflow: visible;
+    }
+    .sbm-cl-logo-badge {
+      position: absolute;
+      top: -22px;
+      left: -16px;
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, #f5f6f8 55%, #d8dde6 100%);
+      padding: 3px;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.22);
+      z-index: 10;
+    }
+
+    /* Header banner */
+    .sbm-cl-header {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 6px;
+      padding: 12px 84px 10px 84px;
+      margin-bottom: 0;
+      text-align: center;
+      min-height: 72px;
+    }
+    .sbm-cl-header h1 {
+      font-size: 17pt;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .sbm-cl-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px 14px;
+      font-size: 10pt;
+      color: rgba(255,255,255,0.88);
+    }
+
+    /* Meta block: date + recipient */
+    .sbm-cl-meta {
+      font-size: 10pt;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+    .sbm-cl-date {
+      margin-bottom: 14px;
+      color: var(--muted);
+    }
+    .sbm-cl-recipient { line-height: 1.55; }
+
+    /* Subject / Re: line */
+    .sbm-cl-subject {
+      font-size: 10pt;
+      font-weight: 700;
+      margin: 0 0 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    /* Body */
+    .sbm-cl-body {
+      font-size: 10.5pt;
+      line-height: 1.6;
+      flex: 1;
+    }
+    .sbm-cl-body p {
+      margin-bottom: 14px;
+    }
+
+    /* Closing */
+    .sbm-cl-closing {
+      margin-top: 20px;
+      font-size: 10.5pt;
+      line-height: 1.6;
+    }
+    .sbm-cl-sig-img  { display: block; width: 150px; margin-top: 8px; margin-left: -0.25in; margin-bottom: -48px; }
+    .sbm-cl-sig-name  { font-size: 11pt; font-weight: 700; margin-top: 4px; }
+    .sbm-cl-sig-title { font-size: 10pt; color: var(--muted); }
+
+    /* Footer */
+    .sbm-footer {
+      font-size: 9pt;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      margin-top: 16px;
+    }
+
+    /* Screen page height — controls empty space below closing on screen preview */
+    .sbm-page { min-height: 10.5in; }
+
+    /* ── Print ──────────────────────────────────────────── */
+    @media print {
+      body { font-size: 10.5pt !important; line-height: 1.55 !important; }
+      .sbm-page { padding: 0.50in 0.50in 1.00in 0.50in !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; }
+
+      .sbm-cl-header-wrap { margin-top: 14px !important; margin-bottom: 16px !important; }
+      .sbm-cl-logo-badge  { top: -14px !important; left: -12px !important; width: 66px !important; height: 66px !important; }
+      .sbm-cl-header  { padding: 9px 66px 7px 66px !important; min-height: 54px !important; text-align: center !important; }
+      .sbm-cl-header h1 { font-size: 14pt !important; }
+      .sbm-cl-contact-row { font-size: 10pt !important; gap: 1px 10px !important; }
+
+      .sbm-cl-meta    { font-size: 10pt !important; margin-bottom: 16px !important; }
+      .sbm-cl-subject { font-size: 10pt !important; margin-bottom: 14px !important; padding-bottom: 6px !important; }
+
+      .sbm-cl-body    { font-size: 10.5pt !important; line-height: 1.58 !important; flex: 1 !important; }
+      .sbm-cl-body p  { margin-bottom: 12px !important; }
+
+      .sbm-cl-closing { margin-top: 16px !important; font-size: 10.5pt !important; }
+      .sbm-cl-sig-img  { width: 130px !important; margin-top: 8px !important; margin-left: -0.25in !important; margin-bottom: -42px !important; }
+      .sbm-cl-sig-name { font-size: 11pt !important; margin-top: 4px !important; }
+
+      .sbm-footer { font-size: 10pt !important; padding-top: 5px !important; margin-top: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+<button class="sbm-print-fab" onclick="window.print()">&#x1F4BE; Save as PDF</button>
+
+<div class="sbm-page">
+
+  <!-- ── HEADER ────────────────────────────────────────── -->
+  <div class="sbm-cl-header-wrap">
+    <img class="sbm-cl-logo-badge" src="../assets/axlotl.png" alt="SitesByMac" />
+    <header class="sbm-cl-header">
+      <h1>{{senderName}}</h1>
+      <div class="sbm-cl-contact-row">
+        <span>{{senderLocation}}</span>
+        <span>{{senderPhone}}</span>
+        <span>{{senderEmail}}</span>
+        <span>{{senderLinkedin}}</span>
+        <span>{{senderWebsite}}</span>
+      </div>
+    </header>
+  </div>
+
+  <!-- ── META ──────────────────────────────────────────── -->
+  <div class="sbm-cl-meta">
+    <div class="sbm-cl-date">{{date}}</div>
+    <div class="sbm-cl-recipient">
+      {{recipientBlock}}
+    </div>
+  </div>
+
+  <!-- ── SUBJECT ───────────────────────────────────────── -->
+  <div class="sbm-cl-subject">Re: {{subject}}</div>
+
+  <!-- ── BODY ──────────────────────────────────────────── -->
+  <div class="sbm-cl-body">
+
+    <p>{{salutation}},</p>
+
+    {{#each paragraphs}}
+    <p>{{text}}</p>
+    {{/each}}
+
+    <div class="sbm-cl-closing">
+      <p>{{closing}},</p>
+      {{#if signatureImage}}<img class="sbm-cl-sig-img" src="../assets/signature.png" alt="{{senderName}}" />{{/if}}
+      <div class="sbm-cl-sig-name">{{senderName}}</div>
+      {{#if senderTitle}}<div class="sbm-cl-sig-title">{{senderTitle}}</div>{{/if}}
+    </div>
+
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="sbm-footer">
+    <span>{{senderName}} &nbsp;&middot;&nbsp; {{subject}}</span>
+    <span>{{senderEmail}} &nbsp;&middot;&nbsp; {{senderPhone}}</span>
+  </footer>
+
+</div><!-- END PAGE -->
+
+</body>
+</html>

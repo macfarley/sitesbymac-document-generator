@@ -1,17 +1,24 @@
-# Generated output — always rebuild from source, never commit
+# Generated output — always rebuild from source, never commit.
+# Portfolio outputs are force-tracked with `git add -f` and remain tracked
+# permanently regardless of this rule. See output/resume-atkins-web-dev.html
+# and output/warrant-concert-300x250/.
 output/
 *.DS_Store
 
 # Personal resume data — contains real contact info, keep local only
-examples/resume-ats-*-data.json
-examples/resume-federal-*-data.json
-examples/resume-two-col-*-data.json
+examples/resume-*-data.json
+
+# Personal cover letter data — contains real contact info, keep local only
+examples/cover-letter-*-data.json
 
 # Client-specific data files contain real names, URLs, passwords — keep local only.
 # Convention: name client files with the client slug, e.g. smith-wedding-receipt-data.json
 # The generic example files (receipt-data.json, proposal-data.json, etc.) are safe to commit.
 examples/*-and-*
 examples/client-*
+
+# Irrelevant one-off assets
+assets/venueBagPolicy.jpg
 
 # Published resume PDF is intentionally committed under assets/
 # Do not add assets/*.pdf to this file
